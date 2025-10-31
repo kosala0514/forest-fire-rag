@@ -1,0 +1,4314 @@
+@prefix ff: <http://example.org/ff#> .
+@prefix ffdr: <https://purl.org/ffdr-ontology#> .
+@prefix fire: <http://cerrado.linkeddata.es/ecology/fire#> .
+@prefix foo: <https://w3id.org/def/foo#> .
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://example.org/ff> a owl:Ontology ;
+    rdfs:label "FF Wildfire Ontology Overlay" ;
+    rdfs:comment "Overlay that aligns FF classes with FIRE, FOO, and FFDR and adds ML-result pattern." ;
+    owl:imports fire:,
+        geo:,
+        time:,
+        prov:,
+        sosa:,
+        <https://purl.org/ffdr-ontology>,
+        foo: .
+
+ff:NoFire a ff:Label ;
+    skos:prefLabel "NoFire" .
+
+ff:Uncertain a ff:Label ;
+    skos:prefLabel "Uncertain" .
+
+ff:aboutEvent a owl:ObjectProperty ;
+    rdfs:label "about event" ;
+    rdfs:domain ff:Observation ;
+    rdfs:range ff:Event ;
+    rdfs:subPropertyOf sosa:hasFeatureOfInterest ;
+    owl:inverseOf sosa:isFeatureOfInterestOf .
+
+ff:classifiedBy a owl:ObjectProperty ;
+    rdfs:label "classified by" ;
+    rdfs:domain ff:Observation ;
+    rdfs:range ff:ModelRun ;
+    rdfs:subPropertyOf prov:wasAssociatedWith .
+
+ff:confidence a owl:DatatypeProperty ;
+    rdfs:label "confidence" ;
+    rdfs:comment "Deprecated: record scores on ff:ClassificationResult via ff:score." ;
+    rdfs:domain ff:ModelRun ;
+    rdfs:range xsd:decimal ;
+    owl:deprecated true .
+
+ff:consumedObservation a owl:ObjectProperty ;
+    rdfs:label "consumed observation" ;
+    rdfs:domain ff:ModelRun ;
+    rdfs:range ff:Observation ;
+    rdfs:subPropertyOf prov:used .
+
+ff:hasCause a owl:ObjectProperty ;
+    rdfs:label "has cause" ;
+    rdfs:domain ff:Event ;
+    rdfs:range fire:Cause ;
+    rdfs:subPropertyOf fire:hasCause .
+
+ff:hasCharacteristic a owl:ObjectProperty ;
+    rdfs:label "has characteristic" ;
+    rdfs:domain ff:Event ;
+    rdfs:range fire:FireCharacteristic ;
+    rdfs:subPropertyOf fire:hasCharacteristic .
+
+ff:hasEmbedding a owl:ObjectProperty ;
+    rdfs:label "has embedding" ;
+    rdfs:domain ff:Observation ;
+    rdfs:range ff:Embedding .
+
+ff:hasFireRisk a owl:ObjectProperty ;
+    rdfs:label "has fire risk" ;
+    rdfs:domain ff:Event ;
+    rdfs:range fire:FireRisk ;
+    rdfs:subPropertyOf fire:hasRisk .
+
+ff:hasGeometry a owl:ObjectProperty ;
+    rdfs:label "has geometry" ;
+    rdfs:domain ff:Event ;
+    rdfs:range geo:Geometry ;
+    rdfs:subPropertyOf geo:hasGeometry .
+
+ff:hasLabel a owl:ObjectProperty ;
+    rdfs:label "has label" ;
+    rdfs:domain ff:ClassificationResult ;
+    rdfs:range ff:Label .
+
+ff:hasModality a owl:ObjectProperty ;
+    rdfs:label "has modality" ;
+    rdfs:domain ff:Observation ;
+    rdfs:range ff:Modality .
+
+ff:hasObservation a owl:ObjectProperty ;
+    rdfs:label "has observation" ;
+    rdfs:domain ff:Event ;
+    rdfs:range ff:Observation ;
+    owl:inverseOf sosa:hasFeatureOfInterest .
+
+ff:hasResult a owl:ObjectProperty ;
+    rdfs:label "has result" ;
+    rdfs:domain ff:ModelRun ;
+    rdfs:range ff:ClassificationResult ;
+    rdfs:subPropertyOf prov:generated,
+        sosa:hasResult .
+
+ff:hasTime a owl:ObjectProperty ;
+    rdfs:label "has time" ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( ff:Event ff:Observation ff:ModelRun ) ] ;
+    rdfs:range time:TemporalEntity ;
+    rdfs:subPropertyOf time:hasTime .
+
+ff:modelName a owl:DatatypeProperty ;
+    rdfs:label "model name" ;
+    rdfs:domain ff:ModelRun ;
+    rdfs:range xsd:string .
+
+ff:modelVersion a owl:DatatypeProperty ;
+    rdfs:label "model version" ;
+    rdfs:domain ff:ModelRun ;
+    rdfs:range xsd:string .
+
+ff:occursAtSite a owl:ObjectProperty ;
+    rdfs:label "occurs at site" ;
+    rdfs:domain ff:Event ;
+    rdfs:range ffdr:IncidentSite .
+
+ff:score a owl:DatatypeProperty ;
+    rdfs:label "score" ;
+    rdfs:domain ff:ClassificationResult ;
+    rdfs:range xsd:decimal .
+
+ff:sourceURI a owl:DatatypeProperty ;
+    rdfs:label "source URI to raw data" ;
+    rdfs:domain ff:Observation ;
+    rdfs:range xsd:anyURI .
+
+ff:usedProcedure a owl:ObjectProperty ;
+    rdfs:label "used procedure" ;
+    rdfs:domain ff:ModelRun ;
+    rdfs:range ff:ModelProcedure ;
+    rdfs:subPropertyOf prov:used .
+
+ff:vectorDim a owl:DatatypeProperty ;
+    rdfs:label "vector dimension" ;
+    rdfs:domain ff:Embedding ;
+    rdfs:range xsd:integer .
+
+ff:vectorId a owl:DatatypeProperty ;
+    rdfs:label "vector id in vector store" ;
+    rdfs:domain ff:Embedding ;
+    rdfs:range xsd:string .
+
+ff:Event_ev_6dd2f694c1bc a ff:Event ;
+    ff:hasObservation ff:Obs_407d63889e494094be1afe93779fd00e .
+
+ff:FireDetected a ff:Label ;
+    skos:prefLabel "FireDetected" .
+
+ff:Instant_023f8dd487f2447fa797dc22fb731b86 a time:Instant ;
+    time:inXSDDateTime "2012-07-31T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_02daa443c8254c73ad43131dedc9e521 a time:Instant ;
+    time:inXSDDateTime "2012-07-26T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_03ee9d997d3341e39fe66b332f349a4d a time:Instant ;
+    time:inXSDDateTime "2012-07-30T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_064581babded4383b70aae70e1d1ce19 a time:Instant ;
+    time:inXSDDateTime "2012-06-16T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_0abd451eb8df415695b236b53a5c0237 a time:Instant ;
+    time:inXSDDateTime "2012-09-07T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_0b67ce3b4c9e40729ab26528fefa7e7d a time:Instant ;
+    time:inXSDDateTime "2012-08-12T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_0e33cc401e984ee79bceb49041553296 a time:Instant ;
+    time:inXSDDateTime "2012-06-03T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_0ff4a4293b18463e858b8c8f007e5cbb a time:Instant ;
+    time:inXSDDateTime "2012-07-28T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_11cafc593cb14256974658573f1876ac a time:Instant ;
+    time:inXSDDateTime "2012-06-18T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_1386cabb1ee44208956c3ef2bae32aac a time:Instant ;
+    time:inXSDDateTime "2012-09-23T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_13e21e3d16604b768d66b9db18e7a624 a time:Instant ;
+    time:inXSDDateTime "2012-06-06T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_146a62780c284d01b31da38d56593ab0 a time:Instant ;
+    time:inXSDDateTime "2012-08-15T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_151d8641fe1f45438a7b9a6ee77c5e53 a time:Instant ;
+    time:inXSDDateTime "2012-07-01T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_155c320f18b945ce8715736e7937c912 a time:Instant ;
+    time:inXSDDateTime "2012-07-06T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_16395d3825fb4de19dbf2446fc910b98 a time:Instant ;
+    time:inXSDDateTime "2012-06-07T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_19ad7cd430244258bfa684340c7d5734 a time:Instant ;
+    time:inXSDDateTime "2012-06-23T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_1b1a0d96155a48f4af4f8dc2fcc1e20a a time:Instant ;
+    time:inXSDDateTime "2012-08-03T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_1b1c49b4c38144a4a78916704f4b6d55 a time:Instant ;
+    time:inXSDDateTime "2012-08-01T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_1b21c7fb5ce44b24892d7df9787308d3 a time:Instant ;
+    time:inXSDDateTime "2012-09-07T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_1b54b5beb8534f6dbad13677b5e30c4c a time:Instant ;
+    time:inXSDDateTime "2012-08-15T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_1d05ee60b92e4002a35c58709f92546c a time:Instant ;
+    time:inXSDDateTime "2012-08-16T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_1d46186d6d49458ba6c81d64b230a36c a time:Instant ;
+    time:inXSDDateTime "2012-07-30T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_1e245f40055e4dbbb16d1e62a6147b07 a time:Instant ;
+    time:inXSDDateTime "2012-07-11T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_1f02e36c24334e4a870e2b0568273061 a time:Instant ;
+    time:inXSDDateTime "2012-07-18T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_1f4119e97bbb4e9696f8f355d23a6fcd a time:Instant ;
+    time:inXSDDateTime "2012-08-05T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_2051a0712fbc48a694a5a7cd4a54d767 a time:Instant ;
+    time:inXSDDateTime "2012-09-19T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_23acf539ac244be9ae42f2d435e29b8a a time:Instant ;
+    time:inXSDDateTime "2012-08-04T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_24c8075bda044d6096938312758a2ccf a time:Instant ;
+    time:inXSDDateTime "2012-07-03T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_2538e04336774e17b589c647d2eb9a8e a time:Instant ;
+    time:inXSDDateTime "2012-07-03T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_2553c6b3baa24707b40e85d26ed53fa8 a time:Instant ;
+    time:inXSDDateTime "2012-08-13T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_25f40a9d09794e0594e957e508570b4e a time:Instant ;
+    time:inXSDDateTime "2012-07-06T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_28cf3ff6dc78439bb4904e58dddb1ddf a time:Instant ;
+    time:inXSDDateTime "2012-06-04T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_290ee75f219642ad9d24d1a13f72f189 a time:Instant ;
+    time:inXSDDateTime "2012-06-20T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_2c02ab5569a74164abb6171bd5f27604 a time:Instant ;
+    time:inXSDDateTime "2012-09-01T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_2d7a7fe26dcc4f1791093133964406d4 a time:Instant ;
+    time:inXSDDateTime "2012-09-30T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_2e2a597a8c804f128f243ac5e274a39b a time:Instant ;
+    time:inXSDDateTime "2012-07-25T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_2fd76b25902b41fb8f98a8649e3fe459 a time:Instant ;
+    time:inXSDDateTime "2012-07-25T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_30ad6c47b12c451987540c50697d2c74 a time:Instant ;
+    time:inXSDDateTime "2012-08-30T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_320bcad269a44bfbbbb648d7873e6ffe a time:Instant ;
+    time:inXSDDateTime "2012-09-05T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_32b72eb66a964a9bbc17565f1de8332b a time:Instant ;
+    time:inXSDDateTime "2012-09-13T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_3457f178fbe2463e8f40433e4b7d50f7 a time:Instant ;
+    time:inXSDDateTime "2012-07-21T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_351e25c763234e5888ad489935f77e7b a time:Instant ;
+    time:inXSDDateTime "2012-06-06T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_356500e23fe5454892e6228d82800590 a time:Instant ;
+    time:inXSDDateTime "2012-06-26T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_377d8d2a834e48548ff14be3b0ac06d0 a time:Instant ;
+    time:inXSDDateTime "2012-08-27T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_37832a1ad8fc48059dbb7866d2d6b3f1 a time:Instant ;
+    time:inXSDDateTime "2012-08-21T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_384fdd76009c4503b411a6dd2b8185c0 a time:Instant ;
+    time:inXSDDateTime "2012-08-20T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_38ef6bb7204046b2b0fe5412f0ff57a8 a time:Instant ;
+    time:inXSDDateTime "2012-07-14T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_399591980e5e44f39068e88eff1698ad a time:Instant ;
+    time:inXSDDateTime "2012-07-04T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_3997412107a647a183b765117e4ea09f a time:Instant ;
+    time:inXSDDateTime "2012-09-04T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_3aadcca7decc4a86bb099640f96e8316 a time:Instant ;
+    time:inXSDDateTime "2012-08-18T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_3b38cec941634c32bdb4bf7c9ef5dd41 a time:Instant ;
+    time:inXSDDateTime "2012-06-17T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_3c464c649b9146958bd88331d97f0ad9 a time:Instant ;
+    time:inXSDDateTime "2012-09-28T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_3c8c3aa3662b4eb6b3cab543b9783850 a time:Instant ;
+    time:inXSDDateTime "2012-06-22T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_3fe84ddb4c0e47658127d327c77e1622 a time:Instant ;
+    time:inXSDDateTime "2012-09-20T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_41dd6048ed5b4fbeac6114c044bd5127 a time:Instant ;
+    time:inXSDDateTime "2012-09-17T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_42dc5f638b3b438d8571abe625c9dc74 a time:Instant ;
+    time:inXSDDateTime "2012-07-12T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_43f6dc19e88b47649a5a40a6055576ef a time:Instant ;
+    time:inXSDDateTime "2012-07-24T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_4bec3e045d8d434a8f3cfad1508149d2 a time:Instant ;
+    time:inXSDDateTime "2012-08-28T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_4d39239c19c1445685b85f226f3faac4 a time:Instant ;
+    time:inXSDDateTime "2012-08-08T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_4fb4ecdb4210405abbe5bf05437e3fd5 a time:Instant ;
+    time:inXSDDateTime "2012-08-18T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_53050ebb16464abf8ed56a7b24b92c0a a time:Instant ;
+    time:inXSDDateTime "2012-09-06T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_53c01e52831e4e91946a4425aa0ca97d a time:Instant ;
+    time:inXSDDateTime "2012-07-10T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_543340f8fff843cd83518584cac35cd1 a time:Instant ;
+    time:inXSDDateTime "2012-08-11T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_5456562203564ae0a3a7266bfe8f0717 a time:Instant ;
+    time:inXSDDateTime "2012-09-09T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_5489fa7db76c45c8a7d98c3dec8e57b1 a time:Instant ;
+    time:inXSDDateTime "2012-07-31T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_560531a0e868475497c10d2621cd3564 a time:Instant ;
+    time:inXSDDateTime "2012-08-22T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_561db66f5b2b42bda50b2d624efa0433 a time:Instant ;
+    time:inXSDDateTime "2012-07-17T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_5650b3550bc243338284dbee26b869f5 a time:Instant ;
+    time:inXSDDateTime "2012-08-23T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_58c3c7090ae448539b0ec0587f35ff0f a time:Instant ;
+    time:inXSDDateTime "2012-07-04T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_58da11b8ac8f498480455586f4085738 a time:Instant ;
+    time:inXSDDateTime "2012-09-18T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_59193777e1914a4f9e0afcfeff8bc613 a time:Instant ;
+    time:inXSDDateTime "2012-06-05T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_5ac639bcf6434adaafe0c88aa8aa6ab3 a time:Instant ;
+    time:inXSDDateTime "2012-06-13T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_5b5305c57d1d46f1a85f58c46932da9f a time:Instant ;
+    time:inXSDDateTime "2012-08-02T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_5b9dcd2bf25a45f880ca8332d1a65b3d a time:Instant ;
+    time:inXSDDateTime "2012-08-02T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_5c674a1b44304ad2baf9470120fda52d a time:Instant ;
+    time:inXSDDateTime "2012-06-07T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_5d2e12835dec4c5a873a774d81354a8c a time:Instant ;
+    time:inXSDDateTime "2012-07-21T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_5ddff34cb90a442795658fc7eb82fe79 a time:Instant ;
+    time:inXSDDateTime "2012-07-23T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_5e03939d9bf04eb39efeff317c4f495c a time:Instant ;
+    time:inXSDDateTime "2012-06-11T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_5e7387db8c6d44bf9c2976c8cf9d4664 a time:Instant ;
+    time:inXSDDateTime "2012-06-10T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_5eedf80d08c246f5a9b95c91118cabb0 a time:Instant ;
+    time:inXSDDateTime "2012-09-05T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_5f2a6d63c338498ca303d4ede1fb4be0 a time:Instant ;
+    time:inXSDDateTime "2012-08-28T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_61eed60b572146c6860da1cc05717e4b a time:Instant ;
+    time:inXSDDateTime "2012-09-26T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_62d54c4186ef4d17a8341201fa8b88a5 a time:Instant ;
+    time:inXSDDateTime "2012-09-15T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_648ffc7a5ea24b9f9279802449f53295 a time:Instant ;
+    time:inXSDDateTime "2012-09-11T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_64c1f11afc764f8793b84b6562dc0978 a time:Instant ;
+    time:inXSDDateTime "2012-08-21T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_65f9c256c9a845bc91ec1ca574108f0d a time:Instant ;
+    time:inXSDDateTime "2012-06-21T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_66ae748e732f4184bd7f55ad72d17da6 a time:Instant ;
+    time:inXSDDateTime "2012-09-26T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_686b73dc146147b8a1ec94722818e501 a time:Instant ;
+    time:inXSDDateTime "2012-08-29T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_699c14a7d1e14c78a8ac5a51bff49d5b a time:Instant ;
+    time:inXSDDateTime "2012-06-04T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_69a4f55de2d548ba99eae7e0bbe460d5 a time:Instant ;
+    time:inXSDDateTime "2012-09-21T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_6aaa87bfc5ba47f8a320b1e0f322d386 a time:Instant ;
+    time:inXSDDateTime "2012-09-12T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_6d0e3bd48ac24a138dbca9509563f8ce a time:Instant ;
+    time:inXSDDateTime "2012-06-19T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_6d8f2c230bdf4413b05bea6bb886e5ec a time:Instant ;
+    time:inXSDDateTime "2012-06-13T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_6db82c3e82e14773b3db7296230531fe a time:Instant ;
+    time:inXSDDateTime "2012-06-01T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_6e058bbc118a495c99d9b60907de40a3 a time:Instant ;
+    time:inXSDDateTime "2012-09-09T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_6e5cab9ee29f48338d265fadc856c540 a time:Instant ;
+    time:inXSDDateTime "2012-08-10T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_6e9167cb089e48398c22b2902997834c a time:Instant ;
+    time:inXSDDateTime "2012-09-14T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_73771b7a093448e49359f027a2d774e2 a time:Instant ;
+    time:inXSDDateTime "2012-06-24T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_73ece22938764039a1c631ece17ad0d0 a time:Instant ;
+    time:inXSDDateTime "2012-07-16T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_75a47991be3347c39f592ef90b0d4ba2 a time:Instant ;
+    time:inXSDDateTime "2012-07-13T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_75ff967784d848edaac0bb5f8d8c7c0e a time:Instant ;
+    time:inXSDDateTime "2012-09-12T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_774430096cf444d28c75f42a5c933af3 a time:Instant ;
+    time:inXSDDateTime "2012-07-23T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_7832b9be49a644519ce318c08c6da7eb a time:Instant ;
+    time:inXSDDateTime "2012-09-14T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_7874e362b33047a594fb56bf8d46aba3 a time:Instant ;
+    time:inXSDDateTime "2012-09-03T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_78ac7edd556f4e07b2054e569db78bb1 a time:Instant ;
+    time:inXSDDateTime "2012-06-08T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_7a97d39f635a4702bca863c0ce0e959e a time:Instant ;
+    time:inXSDDateTime "2012-07-08T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_7ae696dd0f754de0b469dca2566309b2 a time:Instant ;
+    time:inXSDDateTime "2025-08-19T10:08:44+00:00"^^xsd:dateTime .
+
+ff:Instant_7bd2526da3704cc3a0ca5e76da4ddb11 a time:Instant ;
+    time:inXSDDateTime "2012-09-22T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_7c7cc4ba7387457b94dfbe24f3d53b7a a time:Instant ;
+    time:inXSDDateTime "2012-06-29T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_7e45c3c96b1f467d9fed1433a6ff2bfd a time:Instant ;
+    time:inXSDDateTime "2012-07-08T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_81ad4d4313554060b4e1fee97e4c9eb1 a time:Instant ;
+    time:inXSDDateTime "2012-08-27T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_81bb412d131a43f3a4c891944a85180c a time:Instant ;
+    time:inXSDDateTime "2012-09-16T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_83f4f49ba2b14cb3b698376107516a53 a time:Instant ;
+    time:inXSDDateTime "2012-06-20T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_84223aa8a69f48f09cb00fb97d559253 a time:Instant ;
+    time:inXSDDateTime "2012-07-10T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_865b7781dc464c74883c714fd06e9883 a time:Instant ;
+    time:inXSDDateTime "2012-09-06T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_88833c72a3fc4aa386b677e81b7785fb a time:Instant ;
+    time:inXSDDateTime "2012-09-30T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_88d1ac2e9fb04285ba48835c268f8061 a time:Instant ;
+    time:inXSDDateTime "2012-07-19T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_89d16c6221014cb7819a1a2668cb08eb a time:Instant ;
+    time:inXSDDateTime "2012-09-10T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_89fbab08ed804dad9a1fb43a515dc8da a time:Instant ;
+    time:inXSDDateTime "2012-06-02T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_8a196a65a46046c1bf793cd5a048e37d a time:Instant ;
+    time:inXSDDateTime "2012-07-07T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_8b0cfbc1ea624c6bb9bfcf8fc1bfca3b a time:Instant ;
+    time:inXSDDateTime "2012-06-25T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_8b16dc326cdf412e934022f2e1788d8d a time:Instant ;
+    time:inXSDDateTime "2012-08-25T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_8b3ca3c55ee04189a61b30840edb4a6f a time:Instant ;
+    time:inXSDDateTime "2012-07-12T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_8d82931d7b4445bda230d082e399bbc2 a time:Instant ;
+    time:inXSDDateTime "2012-09-01T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_8da2380632304742bd6c391c3c2ec316 a time:Instant ;
+    time:inXSDDateTime "2012-09-04T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_8e5a62babfd249d08bc26344f07dce27 a time:Instant ;
+    time:inXSDDateTime "2012-08-01T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_8e9929b5dd4142a8a70461950cf5a26a a time:Instant ;
+    time:inXSDDateTime "2012-07-11T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_8eb16bc1b21d4076acfefe4531705738 a time:Instant ;
+    time:inXSDDateTime "2012-09-11T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_93ad834b88994ab4a290523b9ebfadbe a time:Instant ;
+    time:inXSDDateTime "2012-06-30T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_93f08c275220482481cb1f1399a891fa a time:Instant ;
+    time:inXSDDateTime "2012-06-24T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_94e40549a67c4b1c9057ee657436367a a time:Instant ;
+    time:inXSDDateTime "2012-09-13T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_9568856f7c5e4d29aa008b028e7cd00c a time:Instant ;
+    time:inXSDDateTime "2012-08-04T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_96d825d5a52149a79142987e8e7d8fdf a time:Instant ;
+    time:inXSDDateTime "2012-06-10T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_97412dcdf95045bbbf816c11fee58c80 a time:Instant ;
+    time:inXSDDateTime "2012-06-02T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_97b4ed4698384ac38f66ff49a244779c a time:Instant ;
+    time:inXSDDateTime "2012-09-24T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_98e6182a3dcd49be81f1a94f0da9054a a time:Instant ;
+    time:inXSDDateTime "2012-08-31T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_990e0deaeeb74f1e89f9f8f4fd9acf9d a time:Instant ;
+    time:inXSDDateTime "2012-07-28T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_9be7afcd5e9b44728313603f97c963e6 a time:Instant ;
+    time:inXSDDateTime "2012-07-20T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_9bfe02996f9246fb9ba7f0cb21e0c6a7 a time:Instant ;
+    time:inXSDDateTime "2012-09-29T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_9c0c5eefb4ef485fa4494f1e6a391226 a time:Instant ;
+    time:inXSDDateTime "2012-06-25T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_9d7a1a326cfb42fda7048ad3b0002821 a time:Instant ;
+    time:inXSDDateTime "2012-06-28T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_9d9ae97077a44df0b29d91dc57a2fc37 a time:Instant ;
+    time:inXSDDateTime "2012-08-14T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_9dc7cd56204e456da7e3944d661d9add a time:Instant ;
+    time:inXSDDateTime "2012-07-09T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_9f76d73da56543cab9a3a721fe00efe0 a time:Instant ;
+    time:inXSDDateTime "2012-07-29T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_a075436b2f54468b8dbd83148632c75e a time:Instant ;
+    time:inXSDDateTime "2012-06-26T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_a101b495b9dd417f8a44d31e09633b15 a time:Instant ;
+    time:inXSDDateTime "2012-09-29T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_a40891a427d248a2995c15415d9b6cf0 a time:Instant ;
+    time:inXSDDateTime "2012-07-22T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_a418780b502f495eaaf74c4053dba615 a time:Instant ;
+    time:inXSDDateTime "2012-08-13T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_a641ef3995404a9c8e83ca98249aa461 a time:Instant ;
+    time:inXSDDateTime "2012-06-05T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_a653853d8d624d02b61c0e35a82e14f5 a time:Instant ;
+    time:inXSDDateTime "2012-08-26T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_a85bfa3906294111978307263fb21db9 a time:Instant ;
+    time:inXSDDateTime "2012-06-23T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_a888f17027604cdfbb3d1eb2d217d8ca a time:Instant ;
+    time:inXSDDateTime "2012-07-27T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_a8dc43d93ef640e9a236026511d1729a a time:Instant ;
+    time:inXSDDateTime "2012-09-25T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_aaafc58f8545465a9eb4de294e8eeb71 a time:Instant ;
+    time:inXSDDateTime "2012-09-28T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_ab71ca4cac0148c08cb8771a3149bdbd a time:Instant ;
+    time:inXSDDateTime "2012-09-24T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_ab746b8fc8dd40de9dd4372e05f880b8 a time:Instant ;
+    time:inXSDDateTime "2012-07-17T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_abf154d733a940de92f7e93a33a818f3 a time:Instant ;
+    time:inXSDDateTime "2012-07-02T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_ac75e2017b6f42f3b72eb284f2b5e7cc a time:Instant ;
+    time:inXSDDateTime "2012-06-12T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_acfdfba890fa477c931ce16b2a20f02e a time:Instant ;
+    time:inXSDDateTime "2012-08-25T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_af2c5386ac8941f38cb0c1702eec5fba a time:Instant ;
+    time:inXSDDateTime "2012-09-10T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_b096a5dce05340be9c4da33117328e89 a time:Instant ;
+    time:inXSDDateTime "2012-09-02T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_b149ea868db34c08b9ab8d613b4e6f53 a time:Instant ;
+    time:inXSDDateTime "2012-08-09T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_b41168d381914f879ecbbb844795af02 a time:Instant ;
+    time:inXSDDateTime "2012-08-29T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_b4b2cd3ac4214b88a11703d2a8b4c49a a time:Instant ;
+    time:inXSDDateTime "2012-08-20T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_b529f66ab52d4d498644a32c9a033bd7 a time:Instant ;
+    time:inXSDDateTime "2012-06-21T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_b64060d340ac4cd2b4b2b279fb46321b a time:Instant ;
+    time:inXSDDateTime "2012-09-15T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_b68b1a6acdbb47efba8ff5380951e29a a time:Instant ;
+    time:inXSDDateTime "2012-07-19T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_b7d72599f21843d49227f7bb4928b91c a time:Instant ;
+    time:inXSDDateTime "2012-06-14T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_b8188d29d4ee44a9b1b2865dfedb3fac a time:Instant ;
+    time:inXSDDateTime "2012-08-10T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_b8418196ddfa4a02a477b0450896856e a time:Instant ;
+    time:inXSDDateTime "2012-06-09T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_b866160f4d754defbc1326757af9d855 a time:Instant ;
+    time:inXSDDateTime "2012-06-01T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_b928416feb5d4a459ee7adaec009ee57 a time:Instant ;
+    time:inXSDDateTime "2012-07-20T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_b951b2f3820d4335a8e5c50ec2fcf758 a time:Instant ;
+    time:inXSDDateTime "2012-08-06T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_ba05593e80d94cb79a6cd55108c7f04d a time:Instant ;
+    time:inXSDDateTime "2012-08-31T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_ba0db3d1c2294091adbbab3584a43aa4 a time:Instant ;
+    time:inXSDDateTime "2012-08-24T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_bd8639d7487f4d4e9da05d63f6707dd8 a time:Instant ;
+    time:inXSDDateTime "2012-08-05T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_bdfff77be56b4f12a57f9a4eb8ddca08 a time:Instant ;
+    time:inXSDDateTime "2012-07-29T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_be64fa48e34e48f398900f401a604255 a time:Instant ;
+    time:inXSDDateTime "2012-08-17T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_be6a1b95f6d94135a1170b30703339cd a time:Instant ;
+    time:inXSDDateTime "2012-08-09T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_c010e539c67a45fbaa4c2210519c865b a time:Instant ;
+    time:inXSDDateTime "2012-07-01T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_c062f8c8f36747ed809ae56181f079ac a time:Instant ;
+    time:inXSDDateTime "2012-07-09T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_c0cd82b0d1f94d47a3c7fa4d6e031615 a time:Instant ;
+    time:inXSDDateTime "2012-06-28T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_c0e507cc02284d01b0024ad4f464c93d a time:Instant ;
+    time:inXSDDateTime "2012-09-25T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_c1958839a52f4b3080299a7417bc9f95 a time:Instant ;
+    time:inXSDDateTime "2012-07-22T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_c373eefa0fed43c88850e04f8dd2d1d6 a time:Instant ;
+    time:inXSDDateTime "2012-08-23T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_c3a14b802efa49a4b3236af6de4fdce3 a time:Instant ;
+    time:inXSDDateTime "2012-06-11T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_c7f36f548c96468f83dc5451f34a2a97 a time:Instant ;
+    time:inXSDDateTime "2012-07-15T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_c9ef4b2e95344bc68453d28e70f1bc34 a time:Instant ;
+    time:inXSDDateTime "2012-08-07T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_ca034b2455044f049c7e755365dce9fd a time:Instant ;
+    time:inXSDDateTime "2012-08-24T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_ca6141258cc04d2381c8be9df55a8d5a a time:Instant ;
+    time:inXSDDateTime "2012-09-22T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_cb8fd6f9edd54699801475b4f77ccf7a a time:Instant ;
+    time:inXSDDateTime "2012-07-15T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_cbbcf80a50f847d0ae49afa6ca20d188 a time:Instant ;
+    time:inXSDDateTime "2012-07-16T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_cc974a1ada7f4c54ada638f4debe5839 a time:Instant ;
+    time:inXSDDateTime "2012-06-30T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_cc984ad0be0a49c8a0dd30a52a8ce472 a time:Instant ;
+    time:inXSDDateTime "2012-07-27T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_cd3a886a55474f2b9f10eaf86be56d15 a time:Instant ;
+    time:inXSDDateTime "2012-08-07T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_ce5913d00ba545c0ad8da7a1cacdc318 a time:Instant ;
+    time:inXSDDateTime "2012-06-15T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_ced73bfb81af4de69dfde40383392eec a time:Instant ;
+    time:inXSDDateTime "2012-07-02T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_cef3a46cb8e047bfbc2a5b1d0966bb51 a time:Instant ;
+    time:inXSDDateTime "2012-09-08T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_cfc5e2377d044e479661eeea4ccb4950 a time:Instant ;
+    time:inXSDDateTime "2012-09-20T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_cfd1572eb1fa423481ced5fcda3288ed a time:Instant ;
+    time:inXSDDateTime "2012-07-14T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_d01aedeee14a46d7a6d31fcbe52944b5 a time:Instant ;
+    time:inXSDDateTime "2012-09-27T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_d25d72a6545847e68391c576497c9b78 a time:Instant ;
+    time:inXSDDateTime "2012-06-16T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_d32348d9a610450d94bff31b90524687 a time:Instant ;
+    time:inXSDDateTime "2012-07-18T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_d478fa38903b4acab7d71ef40a9aeefc a time:Instant ;
+    time:inXSDDateTime "2012-06-27T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_d4f060ba3d8d4dd0bb6bbb0fe1e8e8d4 a time:Instant ;
+    time:inXSDDateTime "2012-07-24T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_d59f21b891a94558b1e417520b5399b9 a time:Instant ;
+    time:inXSDDateTime "2012-08-11T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_d69f4d2b79e844a5ae6b2fb0841a5b2d a time:Instant ;
+    time:inXSDDateTime "2012-08-03T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_d771ef23a82b4bf69b8e18212e7b4a9f a time:Instant ;
+    time:inXSDDateTime "2012-06-09T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_d7dccc1eeaad4e40b72924319684cb67 a time:Instant ;
+    time:inXSDDateTime "2012-06-17T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_d8d7e81939a84776bc41446738959b46 a time:Instant ;
+    time:inXSDDateTime "2012-07-07T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_d9dcabeb326a40149282909e570e7ff9 a time:Instant ;
+    time:inXSDDateTime "2012-08-06T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_db1aef42e925442c8b9af70801df4108 a time:Instant ;
+    time:inXSDDateTime "2012-08-22T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_dd008b47d4ae492fbfca3bfccb91e0e8 a time:Instant ;
+    time:inXSDDateTime "2012-08-17T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_ddd7a00487bc4b93ab7164f68fc36599 a time:Instant ;
+    time:inXSDDateTime "2012-09-23T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_de67df0d3f1f4d00b531a12cbd4e961e a time:Instant ;
+    time:inXSDDateTime "2012-09-17T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_de7f0d831034440c8e49253ced514d20 a time:Instant ;
+    time:inXSDDateTime "2012-08-30T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_dec5c54e1be14b6caa07b4ed19e9b5d3 a time:Instant ;
+    time:inXSDDateTime "2012-06-15T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_dfc2ee2290404508a81d0656aedb33c5 a time:Instant ;
+    time:inXSDDateTime "2012-06-19T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_e2016be649f54875a03ba6f2c10b1ea3 a time:Instant ;
+    time:inXSDDateTime "2012-07-13T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_e32db2bd1e8a427ca29f9661936459e3 a time:Instant ;
+    time:inXSDDateTime "2012-09-08T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_e3fa56d2af044153b2f82e63c5af564d a time:Instant ;
+    time:inXSDDateTime "2012-08-08T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_e480ca4b1ff546739236e1c9854afa15 a time:Instant ;
+    time:inXSDDateTime "2012-09-21T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_e4942eaa96724847b9ca05d659de6406 a time:Instant ;
+    time:inXSDDateTime "2012-06-22T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_e7742d6c3df24237b5013547e3c937f2 a time:Instant ;
+    time:inXSDDateTime "2012-08-12T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_e8a8c9a6a9a8414d9adf1c67eb8090fa a time:Instant ;
+    time:inXSDDateTime "2012-06-14T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_e8c876010ce947018b23e9007ffcec51 a time:Instant ;
+    time:inXSDDateTime "2012-09-27T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_eb37b879e60e411aa7bb9adf45a5123f a time:Instant ;
+    time:inXSDDateTime "2012-08-26T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_eb6d45411909494d993e6bd76d00b4d0 a time:Instant ;
+    time:inXSDDateTime "2012-09-18T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_ebeb04db463346d8b00096df21c59744 a time:Instant ;
+    time:inXSDDateTime "2012-09-19T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_ed88df3c30f4467ba486dbdb915773b1 a time:Instant ;
+    time:inXSDDateTime "2012-06-12T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_ef75bf1ef770487cbf4a1afc46d07933 a time:Instant ;
+    time:inXSDDateTime "2012-08-19T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_f18a5187865b49e7ac85bb26fca70104 a time:Instant ;
+    time:inXSDDateTime "2012-06-03T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_f410c97b51174ccbbbacb6a33e236b8b a time:Instant ;
+    time:inXSDDateTime "2012-08-16T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_f4c8c9ba702e40c59d665d6bdf84c8f7 a time:Instant ;
+    time:inXSDDateTime "2012-09-16T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_f4ffb59b96974a9d91174ba7b14a58c5 a time:Instant ;
+    time:inXSDDateTime "2012-06-29T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_f5bf9bca64824b58a384bcc7f82e5380 a time:Instant ;
+    time:inXSDDateTime "2012-09-02T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_f5e28dffca58456aa95df70dcefe4a7b a time:Instant ;
+    time:inXSDDateTime "2012-07-26T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_fa25909f259045f5b2fc0104cd066eea a time:Instant ;
+    time:inXSDDateTime "2012-06-08T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_fa5038da841e487dadc9e4c05ca23d2a a time:Instant ;
+    time:inXSDDateTime "2012-07-05T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_fba53e79b1f74b04b566edbe187835db a time:Instant ;
+    time:inXSDDateTime "2012-08-19T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_fbcf117654f1458db5817da5196605a5 a time:Instant ;
+    time:inXSDDateTime "2012-06-18T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_fc0a884972b0409495574eedadcff7ae a time:Instant ;
+    time:inXSDDateTime "2012-08-14T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_fc789d2ad8c14063a744c9e9f8ff5546 a time:Instant ;
+    time:inXSDDateTime "2012-07-05T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_fd468e155fd64252a2d6f2d34c7cf54e a time:Instant ;
+    time:inXSDDateTime "2012-09-03T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Instant_ffa82bedb2eb407ea4f0bfa22a895a0e a time:Instant ;
+    time:inXSDDateTime "2012-06-27T00:00:00+00:00"^^xsd:dateTime .
+
+ff:Label_Uncertain a ff:Label .
+
+ff:Modality_Image a ff:Modality .
+
+ff:ModelRun_004bed643d5e41869ccf1358785549f1 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_0176b5b456124d7f9da6a9d903d47367 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_03411aad805749f2a7df4f455a869c0e a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_03841333f30a4f83a0a9f4e0ab02a2bf a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_04498f6d22cf419a9a2a5d4c8ab29956 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_046f4200f1944d5795722a87af12597a a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_047af0956b6640e7a097c20afa01c5e6 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_057c50ab150e4edcb3ec8e370cdf15ca a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_05f4d33404444151921852223da85589 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_075f1580915b4095b3ad09f3070a49b3 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_0826706c12514930acbf608bb97829f7 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_08cc6e8e3e394f9b8efa91a3d112060a a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_099b3cfb7dd1437e96366940eec6e42d a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_09b0b8b03f064d0190efb8f879a6e70b a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_0a1c2dfed6c74dccbee3702fc45a9775 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_0c6a3649d7614dd9a5df95e408b2ea73 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_0c8ca2527ad146dab5dbc1d4c1a54953 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_10a6f45498534773bd9fcad96060f230 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_11e6e342fa8c43a294364c775754977e a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_1292fcf354714e60b1bd91ae5fc48798 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_12f6439f001c47ad9a04fa157e6d1764 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_136f81466c5b4ac9a251bad1db0d77c3 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_13c34ddffe7d47f8935469e2537facfb a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_18facbf8ca994d63b47bd9ac2e412221 a ff:ModelRun ;
+    ff:modelName "AudioTranscribe" ;
+    ff:modelVersion "unknown" .
+
+ff:ModelRun_19ff63cacffb4083bf59572c888d25ac a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_1a0f44fe88b140f3b233e7a99326fd57 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_1b91c417d0aa417391a4e9d3b6b5eb23 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_1ca04bda4f434ac2a9f7cfec425b534e a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_1d8f3c1208f74dccbbda7816e884b89c a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_1e14e2dbca5f4d1fa5076de261914f03 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_1ea7e7f8efd04921980974f425c0b257 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_1ee051b5a6b34f6f9e4c7c1aea22fa3c a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_1f9a5949d87b432caf94e2a65aa1b957 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_203ef4228a354e31b7f7be02bdf24e34 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_212082b073f0422da954f565609d1a23 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_2299658d0dfb4a55b2afca812efb3119 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_25552c8a0be84fe7b51409af14625382 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_258878cd214c4977ae306c4be4fbea96 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_2684393ad291446fb26b6c45eaff8717 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_27226d6bfb9c464cb43d7b1d3839b353 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_285edaa8b40d48099ec06d60423e87e9 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_296c128ab13d4f9da93d965c2faec06a a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_2b777a22d9114dca881fa1bc414007e2 a ff:ModelRun ;
+    ff:modelName "AudioTranscribe" ;
+    ff:modelVersion "unknown" .
+
+ff:ModelRun_2ba0566f037c4b75a453c35236ba4b2c a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_2c60065753fb4dba82d484481cf02423 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_2d0cbcdd9cee45a4837a6dfbad32f454 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_2d48c3b8b90f49e1a6c43ee6b7d69d26 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_2d6eae0758384eb8a2c7a577e72e42e7 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_2de577f5b0794c0a8c543d32e0d3e409 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_2ef39228ab614979abe207e563772aa1 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_302509d67b7c475b80493182094b58fa a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_309ae95ba63041289e64181629e85b61 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_313f02cbfb8346ee92b12361fa2bd120 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_327438856e86461f89cbbc1510617ca4 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_33ab2e156a7c40d7affd38d5e2481268 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_3401fa6201c84dcdb61b92d490ee0c56 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_364c6ab224db467eb4190c2dded51f86 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_37025a5a421a4b1cbb2ffe13c4dc397a a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_383f46c09bd0402ab1bdbbd30debf001 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_38d1b743a73d464eb9c4356d306470e8 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_3a1509a6629e4061be6ed87a9d26cfc4 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_3a9b96e3c6d34e839e6dc5e5534bc5a7 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_3abafb112f80415ca1666bd3b02fa1ff a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_3b590f5b2f30469eaf6c39f86150b7d1 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_3b959de229954f3d9b7ade054d1f6731 a ff:ModelRun ;
+    ff:modelName "AudioTranscribe" ;
+    ff:modelVersion "unknown" .
+
+ff:ModelRun_3ccdda97c89c4911beafa84f06c2d6e4 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_3f7487617d7c4554982652af9b8befb3 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_3fe07ae886224c2c943fb423e9dbb272 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_3ff40a84bad04b6fa1448a5c94248d23 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_414d28214bd542db867a1499b7303e42 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_4150c2b561c4457a8b84c8f3ba9b3ec8 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_4165672bbe1440af91eb4f9897f51369 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_417647d799ff45299d1b4c97ce1210e5 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_4511e7f2d1d546d6927c1f3fc85e8726 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_45884c0986d14e72b16f25123a85474e a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_45f2a8adfaaa42c6abed4b67bfb4e81b a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_46374d19d44a4e1b9c081030a053f732 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_46af2a770e504d749d9b0007278d00b5 a ff:ModelRun ;
+    ff:modelName "AudioTranscribe" ;
+    ff:modelVersion "unknown" .
+
+ff:ModelRun_470c49ba106c48debf01832ab5eacfd5 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_47a5c731833146308b696be5a440d992 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_4857201907cd4a3c8c571e2ff2aaa9cb a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_488f1d51978c435584d079666f990400 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_4b231b617ff54e30b115d31a0f46bb8e a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_4b6cfc9e42024781bfdacb89934bee88 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_4ba044ee930e45638788cba1b84b15c8 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_4c235f77ddc84c6e9e064dfd9f23079d a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_Uncertain .
+
+ff:ModelRun_4c8809e4adbb428c923cc170c7322811 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_4d532633d9c44810ab2ac0fe10b0d653 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_4e1f2bb9614d41189ef9eeef69be54f3 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_4f1abd25dfc6489f82c4ac5496d19f5c a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_4f6d25dff2b54f43860ed6099825fcae a ff:ModelRun ;
+    ff:modelName "AudioTranscribe" ;
+    ff:modelVersion "unknown" .
+
+ff:ModelRun_4f9aa7a8a7344e429bf3d5648780a98e a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_50c571d7c8234cd0b2acc9faa7f4fad2 a ff:ModelRun ;
+    ff:modelName "AudioTranscribe" ;
+    ff:modelVersion "unknown" .
+
+ff:ModelRun_5217ade8b3dd40f484882417ac10c894 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_5228389502e745a4b186872ab5ce92f7 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_536768ea1fce402b960037292d2ad46b a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_552e6a0a5f43457cbedbab78989398ad a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_57e67dae6ce04fb0b0f1f5f08a37957d a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_5891d475b17d416a8eaf92cdc7c4b6dd a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_58b1b4dd6568466290ab82e7835e968c a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_5b29cd5feaec40468a15a1b6e55cf3bf a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_5b345279718b4016bcc95d866e0b2b38 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_5c763e23477b4a088413ff39713d645a a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_5cbce5550efb4b548fef982c5644ca1b a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_5d27b0a7a4e04f8c9398078844c9b332 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_5d6ff52759ca4ff6b4e0e7920390d5a5 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_5ed10e4d7db64a52923ebcde14554f89 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_5f0e7c2434de44308022fd6260f08cb7 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_5f176ddeaf36457b9bab982cb04207be a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_5f6abefec55b4aeb998e5218d52ca0a7 a ff:ModelRun ;
+    ff:modelName "AudioTranscribe" ;
+    ff:modelVersion "unknown" .
+
+ff:ModelRun_6068e694da58485a9d2c722eb1e23389 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_6191e1e622034e8a9a2138d4ff14f08f a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_6266bde48d954e0686f43f6e73b45cd9 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_62c7c480a05c44969c38ff410b81bb86 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_647153cffbe94674b36027791041814a a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_66518ecd399f435ca7ba04649acf2005 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_667f2d7df0fc47a99d30c31d47d4b2fe a ff:ModelRun ;
+    ff:modelName "AudioTranscribe" ;
+    ff:modelVersion "unknown" .
+
+ff:ModelRun_66bcd1caddc24493b1bef0b5f5a86dff a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_6b181e611ce447cb8c246b9956a06c34 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_6d3dc597a109478e899a3152436806a3 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_6e588e22cd0543aa8129e6bd29d9793b a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_6e8c90169c954ac2afa1bfc2ab4572bd a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_6ec801f43be942b4b40e0c7bb9c79dc0 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_6f5dc8fad9634f8a992b55131eecebc6 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_74698844953e4baba4c462faff40c4d8 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_74b91b034c3947cf8926a80f5bdd0989 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_7528f80ece1941c2b204ab44bbc9a028 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_753341d546674cf19f6a901d36c20ad7 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_773187b60193492d8473b519a77a4613 a ff:ModelRun ;
+    ff:modelName "AudioTranscribe" ;
+    ff:modelVersion "unknown" .
+
+ff:ModelRun_786b788a76d94068aa304af7346f6c79 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_78c4f3b827cb4f75a1ef78e7f5627a31 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_78d8ef2428e84481b84b9075a0f99137 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_79a96151d33748799de4060dc82f08fa a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_79da935e734d43589b3204c8a1d18bd5 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_7b296d57676e4de2989d462ce714d497 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_7c3306e097fb44c8b8752d647a1265b8 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_7e74a47ecd7a40fbb16395350d1b48a1 a ff:ModelRun ;
+    ff:modelName "AudioTranscribe" ;
+    ff:modelVersion "unknown" .
+
+ff:ModelRun_7ecdb0a0171f4ef9802d58b55f9cec46 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_7ee674d176c44267ad0b8824584861ba a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_80ba8a21d0144b7fab798ec5161d8843 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_811407851f8b468cb0068d2d570eba3c a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_81ca329f7d1d4443992883e287a5ba3a a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_82307ebc02e24793ac5d667008744768 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_84af65fe718f47e39fc163069349a18c a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_85a3c093cbd54b3b8f7fdbcd0cb9db28 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_8764cc281f364d38948336473348b65c a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_89fcffc0a67041f49f225dfc2045713f a ff:ModelRun ;
+    ff:modelName "AudioTranscribe" ;
+    ff:modelVersion "unknown" .
+
+ff:ModelRun_8a4edbedb9e844288efd639c7807d9b3 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_8a82dfa117a8486486174c4d5bd1b3f2 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_8c21efbd182d46f1b9fa0f8d80874182 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_8c4d18f5647e42469b3ae322fec328be a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_8c841a21bb384ebc8f9fcf0695da791b a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_8d4bb63100454cdc845f6d32fadd1d27 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_8d9a3d16bf0641b5a2f3e403c29c8141 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_8e1426b053af4ca8a30aaba64792b428 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_8ec1efcb06144298bba4af56e9ddefe4 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_8f6b07eb9e1f4cf1b84057e038ed6f4f a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_8f8fba998ad94df79df5e5619b323a17 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_8f9b10662857424a95f3480dc55e1153 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_8f9edf84208e4fb0ad59c0646cf9b925 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_9147709fb2ed4880afd20038797ed4fa a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_916c9bc8843242649cce92ee6bcd0dd2 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_91fa071be94d4b2997f4007bcb1a1126 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_9220b23221874499b50aabc308e0f9c3 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_93d0867988d642e49c8fd4790336aeb5 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_94402323f4c44725a6516d9ab832aad7 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_94d156f19e6d4d1195a69244bbf3e723 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_9756211de71b468680f2e9c22eccfd7c a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_97d9883c140341ee834c51783cb3018b a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_97f7974434f8495991b98759ac38d80f a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_98f5009e702a40e3ab7f4fae59ffed20 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_9968eef6db1c451b9c6faa46e5a5bd33 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_99a35f3a74d045c7919d0bdc83c65dfd a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_9abbce5b2bb34c3588dbd8f05ca8eaa2 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_9c377f440d7d489dbf9a0079836f4ef1 a ff:ModelRun ;
+    ff:modelName "AudioTranscribe" ;
+    ff:modelVersion "unknown" .
+
+ff:ModelRun_9da31b15bb2142f2900fa86904f30c99 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_9e9b5edcee6248b29a0c8748ca6d76c6 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_a1a4a2a932a54d2fbe0592265e7a95b8 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_a2ab1f2f78444399a531e090b39a6220 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_a2fa2aea338e4d0abc4df01bdd7b0668 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_a399db9defa74788ad483a7bfebe627f a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_a67b3d24c2374ac8a2c44ba536f0a9ad a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_a8d3ef003b814dd08193765fefd10345 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_a9d558e9097544caafaff1ac8a8eac0e a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_acec69807c054295b8e51ef91791c641 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_ad9199a58116479d9c29a67a3aff03e1 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_af463268fd404f40afe5acfe0fd2e549 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_b15bca61e2e0492bbf870f1493ed4f15 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_b212aaa59efa4e39bf8954ba559a7f66 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_b23d5d175eb34450a44926aed218c764 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_b577dda3c8814a9ea125eaed30ff0024 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_b894eb9523254bdbb5b40f30ac741b82 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_b8e0653549764e3cbb6b42d4c50d92e8 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_bc57826ff81b4bb5a0994222b38f298e a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_bce96af7563f4a8da0027ab41c7af5fd a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_bd670bdf06d5443d867e07cce5fc7cdb a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_bd9a2fcef589433b928d2cb61d5e5da9 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_be2435f7b2514afcb96db217032ca720 a ff:ModelRun ;
+    ff:modelName "AudioTranscribe" ;
+    ff:modelVersion "unknown" .
+
+ff:ModelRun_bf4c5f5f783a49caa9cd3a1ae1a440da a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_bf502ab1bbed4f6c8e6c399226cd4d4b a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_bfdf3fb418f1488eae6c0eb921ce433d a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_c1f067a76eb143e7a7f213499ea3b0c1 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_c2e482b465754887957b6aaf561d5a47 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_c6816ed6928a4ab98886d66f46a9f3c6 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_c912914a7094480a801b332d0fe018bd a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_c91d168aeca746cc916aced95e82d701 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_ca5af647237a4a1ba1c4e61cd4b11b5f a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_cadf857bf83c4953ab80c73712311834 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_ccd989cc0547451e9219fad9e7b25902 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_cd98a35e366f4deda8d29e3f168f5ac4 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_cea91b51741c45a881302de3829185f9 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_ceddf3a04efd44aa8b2856ad97a4010e a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_d063630e3a3a4396955a57f54e2ad68a a ff:ModelRun ;
+    ff:modelName "ImageCaption" ;
+    ff:modelVersion "Salesforce/blip-image-captioning-large" .
+
+ff:ModelRun_d463f28d556b4fe0bcd188552d41d788 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_d9d50e0442c4434e8a0acea6e9704e03 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_da3256fb71774efbb3af5ad0bda83bbf a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_da489044f364467abfb14fc7de664f07 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_da4aff86cc254de684a29bd01e718fbc a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_dbd243e641b545d6a0041ade4ea0496d a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_dc68c44b03ad439f8083e6d5c4e67269 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_dcf3e345a5694b01867097032f480d62 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_de33f5031fab461688b6d62459d8c6ce a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_e1e3a2b7022c4870892522d0ef90c32c a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_e36a84e5781c4331bec49dd4dd61ea8a a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_e537c51691574bed8b4ed38257dbd5b8 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_e54c8ec844a44f9eb0a2dfb289f55e30 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_e6e9e1cb2dc9409c95006f60a2696a11 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_e700593a780e4e36be1873713e7ec28b a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_e7286d55896647cc896a00a218b18e82 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_e9921d178ade4741a8bee1e15e60c458 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_e9c794e78a954822ba6dc80da2c39f90 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_e9cf905ec3364e368b7f149cfda312d9 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_e9eb75b989134071a6ec411525e868cc a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_eb0c0f6b530b44d69392916863f70a65 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_ec9acea7dd8e4c15bc79f1bd41bcfe6b a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_ee2c0c7b1cc442b29457f6721808e5b1 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_ee2fb25861e94391bc7dab63857b88bb a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_efbb3399f73d4a80af3daa67f4ef69fb a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_f05210f43bc14419b03eae9d4607b245 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_f095f126053b47338284ea5e95ae9693 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_f160c58385694d4aa7e4fc1a7b80ef4c a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_f1bfa74ce8384d899751f2a8fe68a2d4 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_f2e6d94c7d0f44558b126529913c9896 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_f586ab07672a41dc807ed12d529caf0e a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_f5da56468f7940f4b213a1ab9cb0b845 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_f5e8c17f49014a24b5033beb26438271 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_f68f8e4946dd45a89b0beddbcb848735 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_f7b1271f6bbe46f4ac6965cea04cdf70 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_f7b92331c84243c99cf3b2855f811944 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_f7c47959ec6b462f9764177ee16392c5 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_f8012c160e1c4af089a705fb8f7c0562 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_f81e0ab580a14954abbab5c028482e41 a ff:ModelRun ;
+    ff:modelName "AudioTranscribe" ;
+    ff:modelVersion "unknown" .
+
+ff:ModelRun_f8d7984d35244f12ad57899614ca8208 a ff:ModelRun ;
+    ff:modelName "AudioTranscribe" ;
+    ff:modelVersion "unknown" .
+
+ff:ModelRun_f99dc229c36944a9bd46fba59f98ed43 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:ModelRun_f9f3265673a84567bf8624d15fbdf524 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_fa6c8d6548344090949f889d2a612c6b a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_fb542141df144a349112190316509507 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_fb68cfbdac774fb698464fa1b5115db9 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_fbb31ee6614d44be856de80a8980c7a3 a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_FireDetected .
+
+ff:ModelRun_ffb84023dfb84ac2b31952fe922d40fe a ff:ModelRun ;
+    ff:modelName "TabularIngest" ;
+    ff:modelVersion "v1" ;
+    ff:outputLabel ff:Label_NoFire .
+
+ff:Obs_0056b3fba48a407b8fae6b959cf46db8 a ff:Observation ;
+    ff:aboutEvent ff:Event_E445c47059c ;
+    ff:classifiedBy ff:ModelRun_f5da56468f7940f4b213a1ab9cb0b845 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_03ee9d997d3341e39fe66b332f349a4d .
+
+ff:Obs_04b22dcfce5c4c1680eb89e0925cd269 a ff:Observation ;
+    ff:aboutEvent ff:Event_Ed9e57c3829 ;
+    ff:classifiedBy ff:ModelRun_74b91b034c3947cf8926a80f5bdd0989 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_e8a8c9a6a9a8414d9adf1c67eb8090fa .
+
+ff:Obs_0543eb6a756344e78d3b9dd484288699 a ff:Observation ;
+    ff:aboutEvent ff:Event_Eb154f38ac8 ;
+    ff:classifiedBy ff:ModelRun_4b6cfc9e42024781bfdacb89934bee88 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_eb6d45411909494d993e6bd76d00b4d0 .
+
+ff:Obs_056778b562a84242bf0365cf3d6a13cf a ff:Observation ;
+    ff:aboutEvent ff:Event_Ef34a76e39b ;
+    ff:classifiedBy ff:ModelRun_fbb31ee6614d44be856de80a8980c7a3 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_c7f36f548c96468f83dc5451f34a2a97 .
+
+ff:Obs_057b1a27338a43a2b117d155021bcdef a ff:Observation ;
+    ff:aboutEvent ff:Event_E8f09ca30e8 ;
+    ff:classifiedBy ff:ModelRun_dcf3e345a5694b01867097032f480d62 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_ca034b2455044f049c7e755365dce9fd .
+
+ff:Obs_06029f1227e3486d9804ea2f5c7f8ffe a ff:Observation ;
+    ff:aboutEvent ff:Event_Ec694f47d21 ;
+    ff:classifiedBy ff:ModelRun_4d532633d9c44810ab2ac0fe10b0d653 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_8b3ca3c55ee04189a61b30840edb4a6f .
+
+ff:Obs_062d7b9cefe34ee6858c202ecb4d031c a ff:Observation ;
+    ff:aboutEvent ff:Event_E5284aa3e8c ;
+    ff:classifiedBy ff:ModelRun_0c8ca2527ad146dab5dbc1d4c1a54953 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_cd3a886a55474f2b9f10eaf86be56d15 .
+
+ff:Obs_0816494c3b1248fc9eaa4c78f8010e6c a ff:Observation ;
+    ff:aboutEvent ff:Event_E5eeb6371a6 ;
+    ff:classifiedBy ff:ModelRun_f7b1271f6bbe46f4ac6965cea04cdf70 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_64c1f11afc764f8793b84b6562dc0978 .
+
+ff:Obs_08e85c8027c74d02b1796aec9b6fbb9a a ff:Observation ;
+    ff:aboutEvent ff:Event_E73b39e0591 ;
+    ff:classifiedBy ff:ModelRun_81ca329f7d1d4443992883e287a5ba3a ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_e32db2bd1e8a427ca29f9661936459e3 .
+
+ff:Obs_09d5ee49021346d096f021c26170be7c a ff:Observation ;
+    ff:aboutEvent ff:Event_E213eae004c ;
+    ff:classifiedBy ff:ModelRun_8f6b07eb9e1f4cf1b84057e038ed6f4f ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_0abd451eb8df415695b236b53a5c0237 .
+
+ff:Obs_0a590748d90f488da8c66811c611562c a ff:Observation ;
+    ff:aboutEvent ff:Event_E994aede840 ;
+    ff:classifiedBy ff:ModelRun_66bcd1caddc24493b1bef0b5f5a86dff ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_62d54c4186ef4d17a8341201fa8b88a5 .
+
+ff:Obs_0b5260844a62427c903ebe9117294c91 a ff:Observation ;
+    ff:aboutEvent ff:Event_Ebdb1453dcd ;
+    ff:classifiedBy ff:ModelRun_da4aff86cc254de684a29bd01e718fbc ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_97b4ed4698384ac38f66ff49a244779c .
+
+ff:Obs_0c65864360844b19b38229668440a897 a ff:Observation ;
+    ff:aboutEvent ff:Event_Ed63a1ec702 ;
+    ff:classifiedBy ff:ModelRun_8c4d18f5647e42469b3ae322fec328be ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_fa25909f259045f5b2fc0104cd066eea .
+
+ff:Obs_0d080d1c02f24cf8b220b05a4a038263 a ff:Observation ;
+    ff:aboutEvent ff:Event_E8ce4bfeecc ;
+    ff:classifiedBy ff:ModelRun_9968eef6db1c451b9c6faa46e5a5bd33 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_89fbab08ed804dad9a1fb43a515dc8da .
+
+ff:Obs_0f05aa1f84d64365bdf43a99d0085b16 a ff:Observation ;
+    ff:aboutEvent ff:Event_Ea54c34f5bf ;
+    ff:classifiedBy ff:ModelRun_5b29cd5feaec40468a15a1b6e55cf3bf ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_abf154d733a940de92f7e93a33a818f3 .
+
+ff:Obs_0fc239e54d084e2c8bc67e93e381bf8c a ff:Observation ;
+    ff:aboutEvent ff:Event_ev_720224c36aaa ;
+    ff:classifiedBy ff:ModelRun_3b959de229954f3d9b7ade054d1f6731 ;
+    ff:hasModality ff:Modality_Audio .
+
+ff:Obs_0fef8158ebdb414981c462530e6c89e1 a ff:Observation ;
+    ff:aboutEvent ff:Event_E2105dbd8a5 ;
+    ff:classifiedBy ff:ModelRun_f2e6d94c7d0f44558b126529913c9896 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_d01aedeee14a46d7a6d31fcbe52944b5 .
+
+ff:Obs_1195fd80da2f45e383bddcf87f068983 a ff:Observation ;
+    ff:aboutEvent ff:Event_Ed46203e5cd ;
+    ff:classifiedBy ff:ModelRun_dbd243e641b545d6a0041ade4ea0496d ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_32b72eb66a964a9bbc17565f1de8332b .
+
+ff:Obs_121a9aa7137a480d89bd91bcbc9b44e8 a ff:Observation ;
+    ff:aboutEvent ff:Event_Ee6ad1dbc68 ;
+    ff:classifiedBy ff:ModelRun_bf502ab1bbed4f6c8e6c399226cd4d4b ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_8d82931d7b4445bda230d082e399bbc2 .
+
+ff:Obs_1357aec343e840d1a2cefc562dd565c3 a ff:Observation ;
+    ff:aboutEvent ff:Event_E8b3360c910 ;
+    ff:classifiedBy ff:ModelRun_fb542141df144a349112190316509507 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_377d8d2a834e48548ff14be3b0ac06d0 .
+
+ff:Obs_16044304eee14ba5b40ceed0487a5eda a ff:Observation ;
+    ff:aboutEvent ff:Event_E6cbc9bbb2f ;
+    ff:classifiedBy ff:ModelRun_08cc6e8e3e394f9b8efa91a3d112060a ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_98e6182a3dcd49be81f1a94f0da9054a .
+
+ff:Obs_16d54cfbef264c43a2d82030724cf2c2 a ff:Observation ;
+    ff:aboutEvent ff:Event_E81b15ff554 ;
+    ff:classifiedBy ff:ModelRun_0176b5b456124d7f9da6a9d903d47367 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_ab746b8fc8dd40de9dd4372e05f880b8 .
+
+ff:Obs_181c801022674daba090c4ed20e4fd5c a ff:Observation ;
+    ff:aboutEvent ff:Event_Ea01e5424de ;
+    ff:classifiedBy ff:ModelRun_03841333f30a4f83a0a9f4e0ab02a2bf ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_8b0cfbc1ea624c6bb9bfcf8fc1bfca3b .
+
+ff:Obs_182228b0a6b940309d18880747c01aa3 a ff:Observation ;
+    ff:aboutEvent ff:Event_E17a24b2637 ;
+    ff:classifiedBy ff:ModelRun_2299658d0dfb4a55b2afca812efb3119 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_2d7a7fe26dcc4f1791093133964406d4 .
+
+ff:Obs_1b1b1aa70663416ab2cd2e66c016e365 a ff:Observation ;
+    ff:aboutEvent ff:Event_Ec34ae536b2 ;
+    ff:classifiedBy ff:ModelRun_94d156f19e6d4d1195a69244bbf3e723 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_4bec3e045d8d434a8f3cfad1508149d2 .
+
+ff:Obs_1b6b4656321e4fb0839eb8bf0295981c a ff:Observation ;
+    ff:aboutEvent ff:Event_E0dad83a571 ;
+    ff:classifiedBy ff:ModelRun_dc68c44b03ad439f8083e6d5c4e67269 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_c062f8c8f36747ed809ae56181f079ac .
+
+ff:Obs_1d3294291bf44cc9b714ea582d1fa3b2 a ff:Observation ;
+    ff:aboutEvent ff:Event_E0bc04ca988 ;
+    ff:classifiedBy ff:ModelRun_11e6e342fa8c43a294364c775754977e ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_6e9167cb089e48398c22b2902997834c .
+
+ff:Obs_1d799b82ecab4af4bda7d163c567632b a ff:Observation ;
+    ff:aboutEvent ff:Event_E8467ba5c05 ;
+    ff:classifiedBy ff:ModelRun_c91d168aeca746cc916aced95e82d701 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_c3a14b802efa49a4b3236af6de4fdce3 .
+
+ff:Obs_1ff1ccc595b84ad387316c33125ca1b6 a ff:Observation ;
+    ff:aboutEvent ff:Event_Ec5dcd83d42 ;
+    ff:classifiedBy ff:ModelRun_6e8c90169c954ac2afa1bfc2ab4572bd ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_5489fa7db76c45c8a7d98c3dec8e57b1 .
+
+ff:Obs_2059eaf2ed314991b36598c1e913e6d6 a ff:Observation ;
+    ff:aboutEvent ff:Event_Eab832ce0d8 ;
+    ff:classifiedBy ff:ModelRun_a2fa2aea338e4d0abc4df01bdd7b0668 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_8eb16bc1b21d4076acfefe4531705738 .
+
+ff:Obs_20d8c03e402f43d78da6971859711354 a ff:Observation ;
+    ff:aboutEvent ff:Event_E91f25a24ce ;
+    ff:classifiedBy ff:ModelRun_3f7487617d7c4554982652af9b8befb3 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_db1aef42e925442c8b9af70801df4108 .
+
+ff:Obs_2248247c742a4122a154820f0e1b9617 a ff:Observation ;
+    ff:aboutEvent ff:Event_E985f224bc5 ;
+    ff:classifiedBy ff:ModelRun_1e14e2dbca5f4d1fa5076de261914f03 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_155c320f18b945ce8715736e7937c912 .
+
+ff:Obs_26494c2cdd994511a46c4ab98e958973 a ff:Observation ;
+    ff:aboutEvent ff:Event_E59f4cc0d16 ;
+    ff:classifiedBy ff:ModelRun_e6e9e1cb2dc9409c95006f60a2696a11 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_dec5c54e1be14b6caa07b4ed19e9b5d3 .
+
+ff:Obs_2679ebb4e2f54a2b8fb8e4863a7ab681 a ff:Observation ;
+    ff:aboutEvent ff:Event_E2982d16181 ;
+    ff:classifiedBy ff:ModelRun_de33f5031fab461688b6d62459d8c6ce ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_7a97d39f635a4702bca863c0ce0e959e .
+
+ff:Obs_27b10359c61347d99bbf3d10a369208a a ff:Observation ;
+    ff:aboutEvent ff:Event_Eb3b8cd9bf1 ;
+    ff:classifiedBy ff:ModelRun_5f176ddeaf36457b9bab982cb04207be ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_ef75bf1ef770487cbf4a1afc46d07933 .
+
+ff:Obs_299c487fbc49470eb0ba9e7697d9a8b2 a ff:Observation ;
+    ff:aboutEvent ff:Event_E45f01c74e5 ;
+    ff:classifiedBy ff:ModelRun_099b3cfb7dd1437e96366940eec6e42d ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_9f76d73da56543cab9a3a721fe00efe0 .
+
+ff:Obs_2a6c0a56bfc648edb678957cb0ad4ffa a ff:Observation ;
+    ff:aboutEvent ff:Event_Ec8b8bfcc7d ;
+    ff:classifiedBy ff:ModelRun_2ef39228ab614979abe207e563772aa1 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_3997412107a647a183b765117e4ea09f .
+
+ff:Obs_2c593e3cc7f44778a66a5869c5327ebd a ff:Observation ;
+    ff:aboutEvent ff:Event_E2982d16181 ;
+    ff:classifiedBy ff:ModelRun_a1a4a2a932a54d2fbe0592265e7a95b8 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_7e45c3c96b1f467d9fed1433a6ff2bfd .
+
+ff:Obs_302c888ef54146b683262be7d7ae5634 a ff:Observation ;
+    ff:aboutEvent ff:Event_E536ce95552 ;
+    ff:classifiedBy ff:ModelRun_9220b23221874499b50aabc308e0f9c3 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_13e21e3d16604b768d66b9db18e7a624 .
+
+ff:Obs_3228fbb0718345dc93c055364d6d8c0a a ff:Observation ;
+    ff:aboutEvent ff:Event_E5f3c460d94 ;
+    ff:classifiedBy ff:ModelRun_3ff40a84bad04b6fa1448a5c94248d23 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_be6a1b95f6d94135a1170b30703339cd .
+
+ff:Obs_335c284df0ad414baadf7c02c08cede5 a ff:Observation ;
+    ff:aboutEvent ff:Event_Ec694f47d21 ;
+    ff:classifiedBy ff:ModelRun_4b231b617ff54e30b115d31a0f46bb8e ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_42dc5f638b3b438d8571abe625c9dc74 .
+
+ff:Obs_33d54f3670b8470790763192a04f4974 a ff:Observation ;
+    ff:aboutEvent ff:Event_E5386a8505d ;
+    ff:classifiedBy ff:ModelRun_78d8ef2428e84481b84b9075a0f99137 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_a075436b2f54468b8dbd83148632c75e .
+
+ff:Obs_389f8ceaec1b46bf92b4635d1f4269a4 a ff:Observation ;
+    ff:aboutEvent ff:Event_Ec68a2281df ;
+    ff:classifiedBy ff:ModelRun_efbb3399f73d4a80af3daa67f4ef69fb ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_02daa443c8254c73ad43131dedc9e521 .
+
+ff:Obs_38cc4ebe44a5462a9ec3dcc827fb9ee3 a ff:Observation ;
+    ff:aboutEvent ff:Event_Ea4e8f6a3ac ;
+    ff:classifiedBy ff:ModelRun_6b181e611ce447cb8c246b9956a06c34 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_c0e507cc02284d01b0024ad4f464c93d .
+
+ff:Obs_38e27b88fbd04d9889018b4fde94cd7e a ff:Observation ;
+    ff:aboutEvent ff:Event_E217133462a ;
+    ff:classifiedBy ff:ModelRun_057c50ab150e4edcb3ec8e370cdf15ca ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_dd008b47d4ae492fbfca3bfccb91e0e8 .
+
+ff:Obs_3a7369583e2f43178acb284a7f12626b a ff:Observation ;
+    ff:aboutEvent ff:Event_E213eae004c ;
+    ff:classifiedBy ff:ModelRun_6068e694da58485a9d2c722eb1e23389 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_1b21c7fb5ce44b24892d7df9787308d3 .
+
+ff:Obs_3aef9d62ccf0422886c28f2cd08e8509 a ff:Observation ;
+    ff:aboutEvent ff:Event_E5a4286da1b ;
+    ff:classifiedBy ff:ModelRun_5217ade8b3dd40f484882417ac10c894 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_3457f178fbe2463e8f40433e4b7d50f7 .
+
+ff:Obs_3c2ff20af0d943e7bedb77b03521698d a ff:Observation ;
+    ff:aboutEvent ff:Event_E08da93f359 ;
+    ff:classifiedBy ff:ModelRun_2d6eae0758384eb8a2c7a577e72e42e7 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_d4f060ba3d8d4dd0bb6bbb0fe1e8e8d4 .
+
+ff:Obs_3d2da43dc89a4024a6824e7b26c7aded a ff:Observation ;
+    ff:aboutEvent ff:Event_E4f8a7fd994 ;
+    ff:classifiedBy ff:ModelRun_d463f28d556b4fe0bcd188552d41d788 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_3c8c3aa3662b4eb6b3cab543b9783850 .
+
+ff:Obs_3da5f5ff2bbb41a696a03ad3c91eef5f a ff:Observation ;
+    ff:aboutEvent ff:Event_Ed2b3b3294a ;
+    ff:classifiedBy ff:ModelRun_b8e0653549764e3cbb6b42d4c50d92e8 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_b529f66ab52d4d498644a32c9a033bd7 .
+
+ff:Obs_3e3ccd230f7341688e88d152c7f008a7 a ff:Observation ;
+    ff:aboutEvent ff:Event_E8b3360c910 ;
+    ff:classifiedBy ff:ModelRun_470c49ba106c48debf01832ab5eacfd5 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_81ad4d4313554060b4e1fee97e4c9eb1 .
+
+ff:Obs_3e58a1f7d3d24eb082a4df83820c34f3 a ff:Observation ;
+    ff:aboutEvent ff:Event_E895b7e4c4b ;
+    ff:classifiedBy ff:ModelRun_4511e7f2d1d546d6927c1f3fc85e8726 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_5c674a1b44304ad2baf9470120fda52d .
+
+ff:Obs_3fbe313b9dfd4ac7bd66aa8f574b06e1 a ff:Observation ;
+    ff:aboutEvent ff:Event_E8394ff983e ;
+    ff:classifiedBy ff:ModelRun_66518ecd399f435ca7ba04649acf2005 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_7bd2526da3704cc3a0ca5e76da4ddb11 .
+
+ff:Obs_407d63889e494094be1afe93779fd00e a ff:Observation ;
+    ff:aboutEvent ff:Event_ev_6dd2f694c1bc ;
+    ff:classifiedBy ff:ModelRun_d063630e3a3a4396955a57f54e2ad68a ;
+    ff:hasModality ff:Modality_Image ;
+    ff:sourceURI "/home/cse/Documents/ImageToText/forest4.jpg"^^xsd:anyURI ;
+    time:hasTime ff:Instant_7ae696dd0f754de0b469dca2566309b2 .
+
+ff:Obs_42151cede5cf420a94e2bd7d6bc9197f a ff:Observation ;
+    ff:aboutEvent ff:Event_Eedd5f0b65c ;
+    ff:classifiedBy ff:ModelRun_313f02cbfb8346ee92b12361fa2bd120 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_2538e04336774e17b589c647d2eb9a8e .
+
+ff:Obs_425788cbda9643dcb64b4f6345dcaa1f a ff:Observation ;
+    ff:aboutEvent ff:Event_E55f7d9909a ;
+    ff:classifiedBy ff:ModelRun_bf4c5f5f783a49caa9cd3a1ae1a440da ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_b951b2f3820d4335a8e5c50ec2fcf758 .
+
+ff:Obs_4292a4b3bc8446438cc573691ba65f2c a ff:Observation ;
+    ff:aboutEvent ff:Event_Ea5742df917 ;
+    ff:classifiedBy ff:ModelRun_6191e1e622034e8a9a2138d4ff14f08f ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_b096a5dce05340be9c4da33117328e89 .
+
+ff:Obs_465b105feebd4056badc056303ac486b a ff:Observation ;
+    ff:aboutEvent ff:Event_Eda9db5272e ;
+    ff:classifiedBy ff:ModelRun_916c9bc8843242649cce92ee6bcd0dd2 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_bd8639d7487f4d4e9da05d63f6707dd8 .
+
+ff:Obs_46618323d94c40438d6b9a185d0850df a ff:Observation ;
+    ff:aboutEvent ff:Event_Ebdb1453dcd ;
+    ff:classifiedBy ff:ModelRun_bd670bdf06d5443d867e07cce5fc7cdb ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_ab71ca4cac0148c08cb8771a3149bdbd .
+
+ff:Obs_4726dba252fb49a2819a3a690d4b026e a ff:Observation ;
+    ff:aboutEvent ff:Event_Ed50e3b5582 ;
+    ff:classifiedBy ff:ModelRun_2de577f5b0794c0a8c543d32e0d3e409 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_d7dccc1eeaad4e40b72924319684cb67 .
+
+ff:Obs_473a49ab33b247769303380c69a9b570 a ff:Observation ;
+    ff:aboutEvent ff:Event_E8467ba5c05 ;
+    ff:classifiedBy ff:ModelRun_79a96151d33748799de4060dc82f08fa ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_5e03939d9bf04eb39efeff317c4f495c .
+
+ff:Obs_49837500fecd495ab14230eda4658524 a ff:Observation ;
+    ff:aboutEvent ff:Event_E5eeb6371a6 ;
+    ff:classifiedBy ff:ModelRun_212082b073f0422da954f565609d1a23 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_37832a1ad8fc48059dbb7866d2d6b3f1 .
+
+ff:Obs_4c287ab5ad85434b871ec1dfb9a95e02 a ff:Observation ;
+    ff:aboutEvent ff:Event_Efa619865ef ;
+    ff:classifiedBy ff:ModelRun_047af0956b6640e7a097c20afa01c5e6 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_c373eefa0fed43c88850e04f8dd2d1d6 .
+
+ff:Obs_4c5ac7b1a8a34810beccba271ad0341b a ff:Observation ;
+    ff:aboutEvent ff:Event_E2b538652f7 ;
+    ff:classifiedBy ff:ModelRun_7c3306e097fb44c8b8752d647a1265b8 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_7c7cc4ba7387457b94dfbe24f3d53b7a .
+
+ff:Obs_4c81b14e1fc74766bdca2847f25a9c93 a ff:Observation ;
+    ff:aboutEvent ff:Event_Eb48c7aa87d ;
+    ff:classifiedBy ff:ModelRun_414d28214bd542db867a1499b7303e42 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_58c3c7090ae448539b0ec0587f35ff0f .
+
+ff:Obs_4eea6e3d2e84433fb10a0b9d4090d7ef a ff:Observation ;
+    ff:aboutEvent ff:Event_ev_720224c36aaa ;
+    ff:classifiedBy ff:ModelRun_5f6abefec55b4aeb998e5218d52ca0a7 ;
+    ff:hasModality ff:Modality_Audio .
+
+ff:Obs_511019b20e834ab19ce40711cbf85892 a ff:Observation ;
+    ff:aboutEvent ff:Event_E17a24b2637 ;
+    ff:classifiedBy ff:ModelRun_c2e482b465754887957b6aaf561d5a47 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_88833c72a3fc4aa386b677e81b7785fb .
+
+ff:Obs_523ab9e92b744e68a49ff122b32dea05 a ff:Observation ;
+    ff:aboutEvent ff:Event_E0172828435 ;
+    ff:classifiedBy ff:ModelRun_05f4d33404444151921852223da85589 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_a653853d8d624d02b61c0e35a82e14f5 .
+
+ff:Obs_52bc410e5b44441c8fcbd4c271b86f57 a ff:Observation ;
+    ff:aboutEvent ff:Event_Ed2b3b3294a ;
+    ff:classifiedBy ff:ModelRun_e700593a780e4e36be1873713e7ec28b ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_65f9c256c9a845bc91ec1ca574108f0d .
+
+ff:Obs_55850238f0af4e46a76431b01e9cd310 a ff:Observation ;
+    ff:aboutEvent ff:Event_E1328e86e30 ;
+    ff:classifiedBy ff:ModelRun_3a9b96e3c6d34e839e6dc5e5534bc5a7 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_9be7afcd5e9b44728313603f97c963e6 .
+
+ff:Obs_5602c2e87c5945f9bf089ae5e31a3882 a ff:Observation ;
+    ff:aboutEvent ff:Event_E7f395ebf0e ;
+    ff:classifiedBy ff:ModelRun_7b296d57676e4de2989d462ce714d497 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_290ee75f219642ad9d24d1a13f72f189 .
+
+ff:Obs_5814bd1aa76e40d688cf8b528548dae2 a ff:Observation ;
+    ff:aboutEvent ff:Event_E85be6c27a6 ;
+    ff:classifiedBy ff:ModelRun_78c4f3b827cb4f75a1ef78e7f5627a31 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_990e0deaeeb74f1e89f9f8f4fd9acf9d .
+
+ff:Obs_5828ec8d529844799e2f709ec9b13f1b a ff:Observation ;
+    ff:aboutEvent ff:Event_E45a66c9af3 ;
+    ff:classifiedBy ff:ModelRun_a9d558e9097544caafaff1ac8a8eac0e ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_0b67ce3b4c9e40729ab26528fefa7e7d .
+
+ff:Obs_5a0bee575cb7432c8608d05c811dcd58 a ff:Observation ;
+    ff:aboutEvent ff:Event_E0dad83a571 ;
+    ff:classifiedBy ff:ModelRun_536768ea1fce402b960037292d2ad46b ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_9dc7cd56204e456da7e3944d661d9add .
+
+ff:Obs_5a548306f4ff4565b352e0bcbad0acc4 a ff:Observation ;
+    ff:aboutEvent ff:Event_E404853708f ;
+    ff:classifiedBy ff:ModelRun_0a1c2dfed6c74dccbee3702fc45a9775 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_9568856f7c5e4d29aa008b028e7cd00c .
+
+ff:Obs_5cee5197e42e44fcb27549afa6265ecf a ff:Observation ;
+    ff:aboutEvent ff:Event_E5284aa3e8c ;
+    ff:classifiedBy ff:ModelRun_bce96af7563f4a8da0027ab41c7af5fd ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_c9ef4b2e95344bc68453d28e70f1bc34 .
+
+ff:Obs_5e1f1112c23f4e9382600a52eaa4c5fe a ff:Observation ;
+    ff:aboutEvent ff:Event_E98ccb92683 ;
+    ff:classifiedBy ff:ModelRun_82307ebc02e24793ac5d667008744768 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_84223aa8a69f48f09cb00fb97d559253 .
+
+ff:Obs_5f1f7ece05a34e7a88ad79a32219bfa6 a ff:Observation ;
+    ff:aboutEvent ff:Event_E8394ff983e ;
+    ff:classifiedBy ff:ModelRun_10a6f45498534773bd9fcad96060f230 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_ca6141258cc04d2381c8be9df55a8d5a .
+
+ff:Obs_5faafbcbd13644638b487b0562ae478f a ff:Observation ;
+    ff:aboutEvent ff:Event_E23bdced2eb ;
+    ff:classifiedBy ff:ModelRun_a2ab1f2f78444399a531e090b39a6220 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_aaafc58f8545465a9eb4de294e8eeb71 .
+
+ff:Obs_60ea61653c9240deaad6cb4ca3398fbf a ff:Observation ;
+    ff:aboutEvent ff:Event_Eef6cbbb3b3 ;
+    ff:classifiedBy ff:ModelRun_f7b92331c84243c99cf3b2855f811944 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_75ff967784d848edaac0bb5f8d8c7c0e .
+
+ff:Obs_617d4c4ff0654bcdb58bf2331d4f18ea a ff:Observation ;
+    ff:aboutEvent ff:Event_E5a4286da1b ;
+    ff:classifiedBy ff:ModelRun_6266bde48d954e0686f43f6e73b45cd9 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_5d2e12835dec4c5a873a774d81354a8c .
+
+ff:Obs_61e0508ba84549b38ab4ba3d42d0c393 a ff:Observation ;
+    ff:aboutEvent ff:Event_Edec4c31ce8 ;
+    ff:classifiedBy ff:ModelRun_4e1f2bb9614d41189ef9eeef69be54f3 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_8a196a65a46046c1bf793cd5a048e37d .
+
+ff:Obs_62348803d811471888fb22d2e2185525 a ff:Observation ;
+    ff:aboutEvent ff:Event_E0e4e0da890 ;
+    ff:classifiedBy ff:ModelRun_8f9edf84208e4fb0ad59c0646cf9b925 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_699c14a7d1e14c78a8ac5a51bff49d5b .
+
+ff:Obs_62ee60154d1f47d39ea161591c752d57 a ff:Observation ;
+    ff:aboutEvent ff:Event_ev_720224c36aaa ;
+    ff:classifiedBy ff:ModelRun_f8d7984d35244f12ad57899614ca8208 ;
+    ff:hasModality ff:Modality_Audio .
+
+ff:Obs_6308f45e1d9745c2823d5e8d26e184da a ff:Observation ;
+    ff:aboutEvent ff:Event_E8f09ca30e8 ;
+    ff:classifiedBy ff:ModelRun_f9f3265673a84567bf8624d15fbdf524 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_ba0db3d1c2294091adbbab3584a43aa4 .
+
+ff:Obs_6373e0dd874a4c54abaae3051af060aa a ff:Observation ;
+    ff:aboutEvent ff:Event_Ed46203e5cd ;
+    ff:classifiedBy ff:ModelRun_1ca04bda4f434ac2a9f7cfec425b534e ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_94e40549a67c4b1c9057ee657436367a .
+
+ff:Obs_644781e7eda442f491cf0fb207701d99 a ff:Observation ;
+    ff:aboutEvent ff:Event_Eab832ce0d8 ;
+    ff:classifiedBy ff:ModelRun_bd9a2fcef589433b928d2cb61d5e5da9 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_648ffc7a5ea24b9f9279802449f53295 .
+
+ff:Obs_66b779a6ab804df080c641ce34c6f092 a ff:Observation ;
+    ff:aboutEvent ff:Event_E1d36a239f0 ;
+    ff:classifiedBy ff:ModelRun_91fa071be94d4b2997f4007bcb1a1126 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_1b1a0d96155a48f4af4f8dc2fcc1e20a .
+
+ff:Obs_66d6c296768d499fb2a8b69125f1d096 a ff:Observation ;
+    ff:aboutEvent ff:Event_Ea41728e9df ;
+    ff:classifiedBy ff:ModelRun_285edaa8b40d48099ec06d60423e87e9 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_7874e362b33047a594fb56bf8d46aba3 .
+
+ff:Obs_6716393e868744a69a513113451906df a ff:Observation ;
+    ff:aboutEvent ff:Event_Ec5dcd83d42 ;
+    ff:classifiedBy ff:ModelRun_e1e3a2b7022c4870892522d0ef90c32c ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_023f8dd487f2447fa797dc22fb731b86 .
+
+ff:Obs_687edaa47d8947c9a34957913d55c6e3 a ff:Observation ;
+    ff:aboutEvent ff:Event_Ed90f88effb ;
+    ff:classifiedBy ff:ModelRun_3401fa6201c84dcdb61b92d490ee0c56 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_cfd1572eb1fa423481ced5fcda3288ed .
+
+ff:Obs_68872e3ac0bb49348c06d968d3cf39e5 a ff:Observation ;
+    ff:aboutEvent ff:Event_Ee6ad1dbc68 ;
+    ff:classifiedBy ff:ModelRun_552e6a0a5f43457cbedbab78989398ad ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_2c02ab5569a74164abb6171bd5f27604 .
+
+ff:Obs_68a219fee3ad4b739eb71ecf5cd80d4c a ff:Observation ;
+    ff:aboutEvent ff:Event_Ec53da4dae8 ;
+    ff:classifiedBy ff:ModelRun_8e1426b053af4ca8a30aaba64792b428 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_f410c97b51174ccbbbacb6a33e236b8b .
+
+ff:Obs_6bff425456784db7bc57157ad8ed8837 a ff:Observation ;
+    ff:aboutEvent ff:Event_E69da4cf0e9 ;
+    ff:classifiedBy ff:ModelRun_e9cf905ec3364e368b7f149cfda312d9 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_774430096cf444d28c75f42a5c933af3 .
+
+ff:Obs_6c32b9a272c84d2b8eeb6e32c8ecbcd5 a ff:Observation ;
+    ff:aboutEvent ff:Event_E445c47059c ;
+    ff:classifiedBy ff:ModelRun_ee2fb25861e94391bc7dab63857b88bb ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_1d46186d6d49458ba6c81d64b230a36c .
+
+ff:Obs_6e7b8acb346846b292f2504c4abac4f2 a ff:Observation ;
+    ff:aboutEvent ff:Event_E91f25a24ce ;
+    ff:classifiedBy ff:ModelRun_62c7c480a05c44969c38ff410b81bb86 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_560531a0e868475497c10d2621cd3564 .
+
+ff:Obs_6ffeba5dac694d04983a69e99265856d a ff:Observation ;
+    ff:aboutEvent ff:Event_E12ba7f95d8 ;
+    ff:classifiedBy ff:ModelRun_f586ab07672a41dc807ed12d529caf0e ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_cfc5e2377d044e479661eeea4ccb4950 .
+
+ff:Obs_701d0bc7f99447e38df57401b8e56aca a ff:Observation ;
+    ff:aboutEvent ff:Event_E4d3cdb65ac ;
+    ff:classifiedBy ff:ModelRun_203ef4228a354e31b7f7be02bdf24e34 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_66ae748e732f4184bd7f55ad72d17da6 .
+
+ff:Obs_70c26974db5e43eb961809b43005318e a ff:Observation ;
+    ff:aboutEvent ff:Event_E1ea2807270 ;
+    ff:classifiedBy ff:ModelRun_296c128ab13d4f9da93d965c2faec06a ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_5ac639bcf6434adaafe0c88aa8aa6ab3 .
+
+ff:Obs_70d4888f4cae4e6e8db7a0a0ab20ceb9 a ff:Observation ;
+    ff:aboutEvent ff:Event_E98ccb92683 ;
+    ff:classifiedBy ff:ModelRun_2ba0566f037c4b75a453c35236ba4b2c ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_53c01e52831e4e91946a4425aa0ca97d .
+
+ff:Obs_71d78cb1f9094c399e8dcfda27a71b15 a ff:Observation ;
+    ff:aboutEvent ff:Event_Ee15a33898b ;
+    ff:classifiedBy ff:ModelRun_bc57826ff81b4bb5a0994222b38f298e ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_ac75e2017b6f42f3b72eb284f2b5e7cc .
+
+ff:Obs_73d5e560637e422e8f3b1a6b04ff7a95 a ff:Observation ;
+    ff:aboutEvent ff:Event_E1728958423 ;
+    ff:classifiedBy ff:ModelRun_f5e8c17f49014a24b5033beb26438271 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_96d825d5a52149a79142987e8e7d8fdf .
+
+ff:Obs_74ddbd2d524c477d9ddad2e9292d9e2e a ff:Observation ;
+    ff:aboutEvent ff:Event_E25ba8954bd ;
+    ff:classifiedBy ff:ModelRun_5c763e23477b4a088413ff39713d645a ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_ebeb04db463346d8b00096df21c59744 .
+
+ff:Obs_74f87033f93d4737ba919a758fa33dc3 a ff:Observation ;
+    ff:aboutEvent ff:Event_E4d3cdb65ac ;
+    ff:classifiedBy ff:ModelRun_fa6c8d6548344090949f889d2a612c6b ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_61eed60b572146c6860da1cc05717e4b .
+
+ff:Obs_76aa730714e24c639c7b5e96a81a3483 a ff:Observation ;
+    ff:aboutEvent ff:Event_E217133462a ;
+    ff:classifiedBy ff:ModelRun_a399db9defa74788ad483a7bfebe627f ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_be64fa48e34e48f398900f401a604255 .
+
+ff:Obs_77283f8ebf2f4784a344fcab39b67ec4 a ff:Observation ;
+    ff:aboutEvent ff:Event_Ead08ad6d59 ;
+    ff:classifiedBy ff:ModelRun_27226d6bfb9c464cb43d7b1d3839b353 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_d25d72a6545847e68391c576497c9b78 .
+
+ff:Obs_78198ca2ef584dfa93eeabbb76542f25 a ff:Observation ;
+    ff:aboutEvent ff:Event_E005e6037a8 ;
+    ff:classifiedBy ff:ModelRun_004bed643d5e41869ccf1358785549f1 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_fa5038da841e487dadc9e4c05ca23d2a .
+
+ff:Obs_789a383e0f0a400e9d4758f963a74ce6 a ff:Observation ;
+    ff:aboutEvent ff:Event_E55f7d9909a ;
+    ff:classifiedBy ff:ModelRun_b23d5d175eb34450a44926aed218c764 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_d9dcabeb326a40149282909e570e7ff9 .
+
+ff:Obs_79d98c2bdced4034940c4744b4aa55e5 a ff:Observation ;
+    ff:aboutEvent ff:Event_E12ba7f95d8 ;
+    ff:classifiedBy ff:ModelRun_a67b3d24c2374ac8a2c44ba536f0a9ad ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_3fe84ddb4c0e47658127d327c77e1622 .
+
+ff:Obs_7ae2494272aa49d3ae228076dc66cd96 a ff:Observation ;
+    ff:aboutEvent ff:Event_E3f2e62e241 ;
+    ff:classifiedBy ff:ModelRun_5228389502e745a4b186872ab5ce92f7 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_19ad7cd430244258bfa684340c7d5734 .
+
+ff:Obs_7ae8b5c27ee44ef49bf1ad0608f3a83d a ff:Observation ;
+    ff:aboutEvent ff:Event_E0b8ae2cb61 ;
+    ff:classifiedBy ff:ModelRun_5cbce5550efb4b548fef982c5644ca1b ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_acfdfba890fa477c931ce16b2a20f02e .
+
+ff:Obs_7b583801b9e34e3f9d23fbe44479e71f a ff:Observation ;
+    ff:aboutEvent ff:Event_Ef34a76e39b ;
+    ff:classifiedBy ff:ModelRun_84af65fe718f47e39fc163069349a18c ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_cb8fd6f9edd54699801475b4f77ccf7a .
+
+ff:Obs_7bae1fb65d56456db28fe33f8f13aec2 a ff:Observation ;
+    ff:aboutEvent ff:Event_E5386a8505d ;
+    ff:classifiedBy ff:ModelRun_9e9b5edcee6248b29a0c8748ca6d76c6 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_356500e23fe5454892e6228d82800590 .
+
+ff:Obs_7baf3cf5e37d46da8ee5860c2bb42403 a ff:Observation ;
+    ff:aboutEvent ff:Event_Ec34ae536b2 ;
+    ff:classifiedBy ff:ModelRun_f8012c160e1c4af089a705fb8f7c0562 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_5f2a6d63c338498ca303d4ede1fb4be0 .
+
+ff:Obs_7d022b581a594ed7b571c877be157122 a ff:Observation ;
+    ff:aboutEvent ff:Event_Ed55dc9711d ;
+    ff:classifiedBy ff:ModelRun_45884c0986d14e72b16f25123a85474e ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_cc974a1ada7f4c54ada638f4debe5839 .
+
+ff:Obs_7f4db758500b470488d943ce6a846c95 a ff:Observation ;
+    ff:aboutEvent ff:Event_E85be6c27a6 ;
+    ff:classifiedBy ff:ModelRun_1f9a5949d87b432caf94e2a65aa1b957 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_0ff4a4293b18463e858b8c8f007e5cbb .
+
+ff:Obs_7f9e2e90220d4e3a8ddc2d9a821ccee3 a ff:Observation ;
+    ff:aboutEvent ff:Event_E1560f4ae3d ;
+    ff:classifiedBy ff:ModelRun_327438856e86461f89cbbc1510617ca4 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_151d8641fe1f45438a7b9a6ee77c5e53 .
+
+ff:Obs_808b37d916c24e4d847de6867c664536 a ff:Observation ;
+    ff:aboutEvent ff:Event_Eb3b8cd9bf1 ;
+    ff:classifiedBy ff:ModelRun_647153cffbe94674b36027791041814a ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_fba53e79b1f74b04b566edbe187835db .
+
+ff:Obs_8178697ee76d41ddab82c0376975d2f5 a ff:Observation ;
+    ff:aboutEvent ff:Event_E51a9cd327b ;
+    ff:classifiedBy ff:ModelRun_d9d50e0442c4434e8a0acea6e9704e03 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_f18a5187865b49e7ac85bb26fca70104 .
+
+ff:Obs_81f7a47bb6d546abb8f2f8d094e8128d a ff:Observation ;
+    ff:aboutEvent ff:Event_Ed63a1ec702 ;
+    ff:classifiedBy ff:ModelRun_1ee051b5a6b34f6f9e4c7c1aea22fa3c ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_78ac7edd556f4e07b2054e569db78bb1 .
+
+ff:Obs_828fdc992f9e4c2fbe74cb77b3fff815 a ff:Observation ;
+    ff:aboutEvent ff:Event_Ead338ae4e7 ;
+    ff:classifiedBy ff:ModelRun_12f6439f001c47ad9a04fa157e6d1764 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_73771b7a093448e49359f027a2d774e2 .
+
+ff:Obs_83e0e08ab43c48738761dc7e9287ab2e a ff:Observation ;
+    ff:aboutEvent ff:Event_E552ee68610 ;
+    ff:classifiedBy ff:ModelRun_4150c2b561c4457a8b84c8f3ba9b3ec8 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_6d0e3bd48ac24a138dbca9509563f8ce .
+
+ff:Obs_83f2d6584e90494ba6074a7cdbe3c442 a ff:Observation ;
+    ff:aboutEvent ff:Event_E0b810a07aa ;
+    ff:classifiedBy ff:ModelRun_8764cc281f364d38948336473348b65c ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_e3fa56d2af044153b2f82e63c5af564d .
+
+ff:Obs_852d2e1e86424fba8f5ad84a410f1d35 a ff:Observation ;
+    ff:aboutEvent ff:Event_E8508111990 ;
+    ff:classifiedBy ff:ModelRun_1ea7e7f8efd04921980974f425c0b257 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_69a4f55de2d548ba99eae7e0bbe460d5 .
+
+ff:Obs_8593d6678c424c40a9cb0d8b62f6f7bf a ff:Observation ;
+    ff:aboutEvent ff:Event_ev_720224c36aaa ;
+    ff:classifiedBy ff:ModelRun_773187b60193492d8473b519a77a4613 ;
+    ff:hasModality ff:Modality_Audio .
+
+ff:Obs_8619c07b547f465eb92408b6649124ca a ff:Observation ;
+    ff:aboutEvent ff:Event_ev_720224c36aaa ;
+    ff:classifiedBy ff:ModelRun_7e74a47ecd7a40fbb16395350d1b48a1 ;
+    ff:hasModality ff:Modality_Audio .
+
+ff:Obs_87b0c2bd28c9417ca760db73d7da8c98 a ff:Observation ;
+    ff:aboutEvent ff:Event_E552ee68610 ;
+    ff:classifiedBy ff:ModelRun_2d48c3b8b90f49e1a6c43ee6b7d69d26 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_dfc2ee2290404508a81d0656aedb33c5 .
+
+ff:Obs_89383ed9416b4f66a1f6fde4ef8d5f1e a ff:Observation ;
+    ff:aboutEvent ff:Event_Ed90f88effb ;
+    ff:classifiedBy ff:ModelRun_4c235f77ddc84c6e9e064dfd9f23079d ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_38ef6bb7204046b2b0fe5412f0ff57a8 .
+
+ff:Obs_8c0e3a14f92a4b15b090824f3a5ee729 a ff:Observation ;
+    ff:aboutEvent ff:Event_Ed9e57c3829 ;
+    ff:classifiedBy ff:ModelRun_ffb84023dfb84ac2b31952fe922d40fe ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_b7d72599f21843d49227f7bb4928b91c .
+
+ff:Obs_8ea55cda100c4fe08f6f899b1180a878 a ff:Observation ;
+    ff:aboutEvent ff:Event_E860baa88c3 ;
+    ff:classifiedBy ff:ModelRun_6f5dc8fad9634f8a992b55131eecebc6 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_5b9dcd2bf25a45f880ca8332d1a65b3d .
+
+ff:Obs_8ef236e301b44f0da5513cd09da194fc a ff:Observation ;
+    ff:aboutEvent ff:Event_E81b15ff554 ;
+    ff:classifiedBy ff:ModelRun_302509d67b7c475b80493182094b58fa ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_561db66f5b2b42bda50b2d624efa0433 .
+
+ff:Obs_8f79f9df1f7d42c391091fbceda8d612 a ff:Observation ;
+    ff:aboutEvent ff:Event_E69da4cf0e9 ;
+    ff:classifiedBy ff:ModelRun_5f0e7c2434de44308022fd6260f08cb7 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_5ddff34cb90a442795658fc7eb82fe79 .
+
+ff:Obs_902745df849642e397374b499d2ee741 a ff:Observation ;
+    ff:aboutEvent ff:Event_E27668f64ca ;
+    ff:classifiedBy ff:ModelRun_37025a5a421a4b1cbb2ffe13c4dc397a ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_1b1c49b4c38144a4a78916704f4b6d55 .
+
+ff:Obs_90f0531ee556465c93a2f3ff91396480 a ff:Observation ;
+    ff:aboutEvent ff:Event_E994aede840 ;
+    ff:classifiedBy ff:ModelRun_e537c51691574bed8b4ed38257dbd5b8 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_b64060d340ac4cd2b4b2b279fb46321b .
+
+ff:Obs_910a6baad03647c8b7a925411113dbcd a ff:Observation ;
+    ff:aboutEvent ff:Event_E8ecab06a57 ;
+    ff:classifiedBy ff:ModelRun_2c60065753fb4dba82d484481cf02423 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_a418780b502f495eaaf74c4053dba615 .
+
+ff:Obs_9121d697e9f3457baafe36746c63204e a ff:Observation ;
+    ff:aboutEvent ff:Event_E1328e86e30 ;
+    ff:classifiedBy ff:ModelRun_8ec1efcb06144298bba4af56e9ddefe4 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_b928416feb5d4a459ee7adaec009ee57 .
+
+ff:Obs_916dc04e0aaa4cb79a80366cd3416324 a ff:Observation ;
+    ff:aboutEvent ff:Event_ev_720224c36aaa ;
+    ff:classifiedBy ff:ModelRun_50c571d7c8234cd0b2acc9faa7f4fad2 ;
+    ff:hasModality ff:Modality_Audio .
+
+ff:Obs_92919f5ebe4e4a3c893b7789e89a9a4e a ff:Observation ;
+    ff:aboutEvent ff:Event_E85ab70d929 ;
+    ff:classifiedBy ff:ModelRun_364c6ab224db467eb4190c2dded51f86 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_73ece22938764039a1c631ece17ad0d0 .
+
+ff:Obs_93a7d0fed66949d59c54c9dbc2a7f995 a ff:Observation ;
+    ff:aboutEvent ff:Event_Ead338ae4e7 ;
+    ff:classifiedBy ff:ModelRun_9147709fb2ed4880afd20038797ed4fa ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_93f08c275220482481cb1f1399a891fa .
+
+ff:Obs_94f7f3fca1494bbe8c1607a96ddf4e3c a ff:Observation ;
+    ff:aboutEvent ff:Event_E0b8ae2cb61 ;
+    ff:classifiedBy ff:ModelRun_4857201907cd4a3c8c571e2ff2aaa9cb ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_8b16dc326cdf412e934022f2e1788d8d .
+
+ff:Obs_96d27b46e7084f059fbb689e697d2bf0 a ff:Observation ;
+    ff:aboutEvent ff:Event_E536ce95552 ;
+    ff:classifiedBy ff:ModelRun_4c8809e4adbb428c923cc170c7322811 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_351e25c763234e5888ad489935f77e7b .
+
+ff:Obs_97aa70c13a4d44bc906e6f817ad12987 a ff:Observation ;
+    ff:aboutEvent ff:Event_E2105dbd8a5 ;
+    ff:classifiedBy ff:ModelRun_fb68cfbdac774fb698464fa1b5115db9 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_e8c876010ce947018b23e9007ffcec51 .
+
+ff:Obs_994636803ef548e691e7e77b2923e486 a ff:Observation ;
+    ff:aboutEvent ff:Event_E005e6037a8 ;
+    ff:classifiedBy ff:ModelRun_1d8f3c1208f74dccbbda7816e884b89c ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_fc789d2ad8c14063a744c9e9f8ff5546 .
+
+ff:Obs_9a440ba05ed44c619b44df0a3a1ba469 a ff:Observation ;
+    ff:aboutEvent ff:Event_E83d7ca0c2f ;
+    ff:classifiedBy ff:ModelRun_1b91c417d0aa417391a4e9d3b6b5eb23 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_4fb4ecdb4210405abbe5bf05437e3fd5 .
+
+ff:Obs_9b0cd056c7eb49059d51e0a94cdbb06d a ff:Observation ;
+    ff:aboutEvent ff:Event_E6cbc9bbb2f ;
+    ff:classifiedBy ff:ModelRun_e9c794e78a954822ba6dc80da2c39f90 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_ba05593e80d94cb79a6cd55108c7f04d .
+
+ff:Obs_9b58fb2457924ad09c6ffced004a1a87 a ff:Observation ;
+    ff:aboutEvent ff:Event_E27f0da992d ;
+    ff:classifiedBy ff:ModelRun_94402323f4c44725a6516d9ab832aad7 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_75a47991be3347c39f592ef90b0d4ba2 .
+
+ff:Obs_9b9ba9de60264196a88e56807e494984 a ff:Observation ;
+    ff:aboutEvent ff:Event_Eb25d9de3cc ;
+    ff:classifiedBy ff:ModelRun_2d0cbcdd9cee45a4837a6dfbad32f454 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_a40891a427d248a2995c15415d9b6cf0 .
+
+ff:Obs_9b9faed943ed4853a6ce4b71834b18f0 a ff:Observation ;
+    ff:aboutEvent ff:Event_Ef0fff0fbd1 ;
+    ff:classifiedBy ff:ModelRun_3abafb112f80415ca1666bd3b02fa1ff ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_ffa82bedb2eb407ea4f0bfa22a895a0e .
+
+ff:Obs_9bffa9c560a84c3e81703dce98fb50d3 a ff:Observation ;
+    ff:aboutEvent ff:Event_Eef6cbbb3b3 ;
+    ff:classifiedBy ff:ModelRun_8d4bb63100454cdc845f6d32fadd1d27 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_6aaa87bfc5ba47f8a320b1e0f322d386 .
+
+ff:Obs_9dcc2e5cc703459886ba589629155f23 a ff:Observation ;
+    ff:aboutEvent ff:Event_ev_720224c36aaa ;
+    ff:classifiedBy ff:ModelRun_be2435f7b2514afcb96db217032ca720 ;
+    ff:hasModality ff:Modality_Audio .
+
+ff:Obs_a084f4a19bd644faaaf27cff45503c60 a ff:Observation ;
+    ff:aboutEvent ff:Event_E2b538652f7 ;
+    ff:classifiedBy ff:ModelRun_3b590f5b2f30469eaf6c39f86150b7d1 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_f4ffb59b96974a9d91174ba7b14a58c5 .
+
+ff:Obs_a0995d47d2c64177b15172164489fa38 a ff:Observation ;
+    ff:aboutEvent ff:Event_E895b7e4c4b ;
+    ff:classifiedBy ff:ModelRun_753341d546674cf19f6a901d36c20ad7 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_16395d3825fb4de19dbf2446fc910b98 .
+
+ff:Obs_a121795f34044c0fb1e4aec8d328f621 a ff:Observation ;
+    ff:aboutEvent ff:Event_ev_720224c36aaa ;
+    ff:classifiedBy ff:ModelRun_89fcffc0a67041f49f225dfc2045713f ;
+    ff:hasModality ff:Modality_Audio .
+
+ff:Obs_a3734a4f45e24705a366f574e13f8cb2 a ff:Observation ;
+    ff:aboutEvent ff:Event_Eb2380d5dc7 ;
+    ff:classifiedBy ff:ModelRun_1a0f44fe88b140f3b233e7a99326fd57 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_1e245f40055e4dbbb16d1e62a6147b07 .
+
+ff:Obs_a39add2d7c53463593b42500f094a75d a ff:Observation ;
+    ff:aboutEvent ff:Event_E985f224bc5 ;
+    ff:classifiedBy ff:ModelRun_f7c47959ec6b462f9764177ee16392c5 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_25f40a9d09794e0594e957e508570b4e .
+
+ff:Obs_a45ade10f1cc47dd9c5548ccac3f31af a ff:Observation ;
+    ff:aboutEvent ff:Event_E27f0da992d ;
+    ff:classifiedBy ff:ModelRun_8c841a21bb384ebc8f9fcf0695da791b ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_e2016be649f54875a03ba6f2c10b1ea3 .
+
+ff:Obs_a4794faffe4a4ffc82eef42fa7bd3a1d a ff:Observation ;
+    ff:aboutEvent ff:Event_E83d7ca0c2f ;
+    ff:classifiedBy ff:ModelRun_04498f6d22cf419a9a2a5d4c8ab29956 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_3aadcca7decc4a86bb099640f96e8316 .
+
+ff:Obs_a4b2c4923b074c71a752ada4bd76e5f8 a ff:Observation ;
+    ff:aboutEvent ff:Event_E8acec6eedc ;
+    ff:classifiedBy ff:ModelRun_af463268fd404f40afe5acfe0fd2e549 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_b4b2cd3ac4214b88a11703d2a8b4c49a .
+
+ff:Obs_a4cc7fc8b75f40f4a34d4a882d3271d9 a ff:Observation ;
+    ff:aboutEvent ff:Event_E3fd32112d6 ;
+    ff:classifiedBy ff:ModelRun_e9921d178ade4741a8bee1e15e60c458 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_6e058bbc118a495c99d9b60907de40a3 .
+
+ff:Obs_a541c098eef540ec899950153fad93d4 a ff:Observation ;
+    ff:aboutEvent ff:Event_E1728958423 ;
+    ff:classifiedBy ff:ModelRun_136f81466c5b4ac9a251bad1db0d77c3 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_5e7387db8c6d44bf9c2976c8cf9d4664 .
+
+ff:Obs_a59ef970172e454a94c5df3005837d82 a ff:Observation ;
+    ff:aboutEvent ff:Event_ev_720224c36aaa ;
+    ff:classifiedBy ff:ModelRun_9c377f440d7d489dbf9a0079836f4ef1 ;
+    ff:hasModality ff:Modality_Audio .
+
+ff:Obs_a5fe2ee962c94eea853aa3d2e8896953 a ff:Observation ;
+    ff:aboutEvent ff:Event_E73b39e0591 ;
+    ff:classifiedBy ff:ModelRun_f05210f43bc14419b03eae9d4607b245 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_cef3a46cb8e047bfbc2a5b1d0966bb51 .
+
+ff:Obs_a7fc9d5343474301a353e1234ee7fc4f a ff:Observation ;
+    ff:aboutEvent ff:Event_E77fcdb1464 ;
+    ff:classifiedBy ff:ModelRun_5b345279718b4016bcc95d866e0b2b38 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_6db82c3e82e14773b3db7296230531fe .
+
+ff:Obs_a8b3f3b32b0d4dc1b14b4b6e2a157a5e a ff:Observation ;
+    ff:aboutEvent ff:Event_Ea128d00113 ;
+    ff:classifiedBy ff:ModelRun_c6816ed6928a4ab98886d66f46a9f3c6 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_146a62780c284d01b31da38d56593ab0 .
+
+ff:Obs_a934483c5dc84e9db674ac463499c9a4 a ff:Observation ;
+    ff:aboutEvent ff:Event_Ed50e3b5582 ;
+    ff:classifiedBy ff:ModelRun_99a35f3a74d045c7919d0bdc83c65dfd ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_3b38cec941634c32bdb4bf7c9ef5dd41 .
+
+ff:Obs_aa1b553422e349c097e1dc71de5e666e a ff:Observation ;
+    ff:aboutEvent ff:Event_E9fd3b970de ;
+    ff:classifiedBy ff:ModelRun_da489044f364467abfb14fc7de664f07 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_11cafc593cb14256974658573f1876ac .
+
+ff:Obs_aac15aee59de47429c190640a1bc10fd a ff:Observation ;
+    ff:aboutEvent ff:Event_Ea4e8f6a3ac ;
+    ff:classifiedBy ff:ModelRun_258878cd214c4977ae306c4be4fbea96 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_a8dc43d93ef640e9a236026511d1729a .
+
+ff:Obs_ac01ef0917554acdb625ca7409df679b a ff:Observation ;
+    ff:aboutEvent ff:Event_E9760b9afee ;
+    ff:classifiedBy ff:ModelRun_0c6a3649d7614dd9a5df95e408b2ea73 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_b8188d29d4ee44a9b1b2865dfedb3fac .
+
+ff:Obs_adeb36e97ca8431f9c808c4cdeca6bba a ff:Observation ;
+    ff:aboutEvent ff:Event_E11670477c1 ;
+    ff:classifiedBy ff:ModelRun_ad9199a58116479d9c29a67a3aff03e1 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_ddd7a00487bc4b93ab7164f68fc36599 .
+
+ff:Obs_ae275b65cf184edeb756ffdfbe723f32 a ff:Observation ;
+    ff:aboutEvent ff:Event_E66f6ff6636 ;
+    ff:classifiedBy ff:ModelRun_8f8fba998ad94df79df5e5619b323a17 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_a888f17027604cdfbb3d1eb2d217d8ca .
+
+ff:Obs_aee0b2778bbe48d69a8722bd31e13197 a ff:Observation ;
+    ff:aboutEvent ff:Event_Ea0e845db12 ;
+    ff:classifiedBy ff:ModelRun_b577dda3c8814a9ea125eaed30ff0024 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_320bcad269a44bfbbbb648d7873e6ffe .
+
+ff:Obs_af1d2a5ae36c49f69f1f880e46a665d6 a ff:Observation ;
+    ff:aboutEvent ff:Event_Ec8b8bfcc7d ;
+    ff:classifiedBy ff:ModelRun_ceddf3a04efd44aa8b2856ad97a4010e ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_8da2380632304742bd6c391c3c2ec316 .
+
+ff:Obs_b10ba195a1ae4c98b4d48383b4a81e33 a ff:Observation ;
+    ff:aboutEvent ff:Event_ev_720224c36aaa ;
+    ff:classifiedBy ff:ModelRun_667f2d7df0fc47a99d30c31d47d4b2fe ;
+    ff:hasModality ff:Modality_Audio .
+
+ff:Obs_b3af64d8defb49e592761a6581fa5bd1 a ff:Observation ;
+    ff:aboutEvent ff:Event_Eedd5f0b65c ;
+    ff:classifiedBy ff:ModelRun_4f1abd25dfc6489f82c4ac5496d19f5c ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_24c8075bda044d6096938312758a2ccf .
+
+ff:Obs_b441cc26606e4e73b9a7b0823cf8e849 a ff:Observation ;
+    ff:aboutEvent ff:Event_Ead08ad6d59 ;
+    ff:classifiedBy ff:ModelRun_046f4200f1944d5795722a87af12597a ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_064581babded4383b70aae70e1d1ce19 .
+
+ff:Obs_b566590ac6444b608d254bd1ebceb3ad a ff:Observation ;
+    ff:aboutEvent ff:Event_E8508111990 ;
+    ff:classifiedBy ff:ModelRun_79da935e734d43589b3204c8a1d18bd5 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_e480ca4b1ff546739236e1c9854afa15 .
+
+ff:Obs_b632a045a2b449d19d51049e3e8eddb7 a ff:Observation ;
+    ff:aboutEvent ff:Event_Ea5742df917 ;
+    ff:classifiedBy ff:ModelRun_e54c8ec844a44f9eb0a2dfb289f55e30 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_f5bf9bca64824b58a384bcc7f82e5380 .
+
+ff:Obs_b6b0cf27b40b410680a364a27fdc61ac a ff:Observation ;
+    ff:aboutEvent ff:Event_E1ea2807270 ;
+    ff:classifiedBy ff:ModelRun_5d6ff52759ca4ff6b4e0e7920390d5a5 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_6d8f2c230bdf4413b05bea6bb886e5ec .
+
+ff:Obs_b7844bf3fba44e31beed8d3778ec6a1d a ff:Observation ;
+    ff:aboutEvent ff:Event_E48727cf9b6 ;
+    ff:classifiedBy ff:ModelRun_f99dc229c36944a9bd46fba59f98ed43 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_b8418196ddfa4a02a477b0450896856e .
+
+ff:Obs_b808ec235122424189fc11581203f446 a ff:Observation ;
+    ff:aboutEvent ff:Event_Ecb652f2bd9 ;
+    ff:classifiedBy ff:ModelRun_309ae95ba63041289e64181629e85b61 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_59193777e1914a4f9e0afcfeff8bc613 .
+
+ff:Obs_b8c9db2e05cb457fa2d5944fda837a8e a ff:Observation ;
+    ff:aboutEvent ff:Event_Eb48c7aa87d ;
+    ff:classifiedBy ff:ModelRun_9da31b15bb2142f2900fa86904f30c99 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_399591980e5e44f39068e88eff1698ad .
+
+ff:Obs_b9a40d281492435aaa32bfb7755cd90b a ff:Observation ;
+    ff:aboutEvent ff:Event_Ecd96f4faff ;
+    ff:classifiedBy ff:ModelRun_13c34ddffe7d47f8935469e2537facfb ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_fc0a884972b0409495574eedadcff7ae .
+
+ff:Obs_ba43a37628a446cf87013f6d659ee912 a ff:Observation ;
+    ff:aboutEvent ff:Event_E282f354f5b ;
+    ff:classifiedBy ff:ModelRun_b15bca61e2e0492bbf870f1493ed4f15 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_af2c5386ac8941f38cb0c1702eec5fba .
+
+ff:Obs_bd1df9c16a954672b6a7e34df4e2a119 a ff:Observation ;
+    ff:aboutEvent ff:Event_Ecb652f2bd9 ;
+    ff:classifiedBy ff:ModelRun_ccd989cc0547451e9219fad9e7b25902 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_a641ef3995404a9c8e83ca98249aa461 .
+
+ff:Obs_bd504d0cdefe401eb98cc026db6ad609 a ff:Observation ;
+    ff:aboutEvent ff:Event_Ea67d9fb2a2 ;
+    ff:classifiedBy ff:ModelRun_03411aad805749f2a7df4f455a869c0e ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_c0cd82b0d1f94d47a3c7fa4d6e031615 .
+
+ff:Obs_bf4a27c16f844401b0a4a6c929cec658 a ff:Observation ;
+    ff:aboutEvent ff:Event_Ea128d00113 ;
+    ff:classifiedBy ff:ModelRun_488f1d51978c435584d079666f990400 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_1b54b5beb8534f6dbad13677b5e30c4c .
+
+ff:Obs_c1160e19ea9647f09cbc0eb125e9df1d a ff:Observation ;
+    ff:aboutEvent ff:Event_E6d8f7dbc41 ;
+    ff:classifiedBy ff:ModelRun_6e588e22cd0543aa8129e6bd29d9793b ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_543340f8fff843cd83518584cac35cd1 .
+
+ff:Obs_c144ebdfe17b446d96505fc98e5f617b a ff:Observation ;
+    ff:aboutEvent ff:Event_E4565111b6c ;
+    ff:classifiedBy ff:ModelRun_85a3c093cbd54b3b8f7fdbcd0cb9db28 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_41dd6048ed5b4fbeac6114c044bd5127 .
+
+ff:Obs_c2035496120a4aea826aa17d4f488594 a ff:Observation ;
+    ff:aboutEvent ff:Event_E9fd3b970de ;
+    ff:classifiedBy ff:ModelRun_4165672bbe1440af91eb4f9897f51369 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_fbcf117654f1458db5817da5196605a5 .
+
+ff:Obs_c2fe305300cc44a1982af90ed932e804 a ff:Observation ;
+    ff:aboutEvent ff:Event_E2294748d46 ;
+    ff:classifiedBy ff:ModelRun_47a5c731833146308b696be5a440d992 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_b68b1a6acdbb47efba8ff5380951e29a .
+
+ff:Obs_c4d9e46dc21f462aa4712b564a1b6c99 a ff:Observation ;
+    ff:aboutEvent ff:Event_E2d46440af5 ;
+    ff:classifiedBy ff:ModelRun_6d3dc597a109478e899a3152436806a3 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_b41168d381914f879ecbbb844795af02 .
+
+ff:Obs_c4e61c6a4dba4b94826dd6bd617a0a6f a ff:Observation ;
+    ff:aboutEvent ff:Event_E282f354f5b ;
+    ff:classifiedBy ff:ModelRun_4f9aa7a8a7344e429bf3d5648780a98e ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_89d16c6221014cb7819a1a2668cb08eb .
+
+ff:Obs_c64ced69470b42a28d418d9c8e12293f a ff:Observation ;
+    ff:aboutEvent ff:Event_E8ce4bfeecc ;
+    ff:classifiedBy ff:ModelRun_58b1b4dd6568466290ab82e7835e968c ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_97412dcdf95045bbbf816c11fee58c80 .
+
+ff:Obs_c6bfd9fe9db64f48adfb99519468e5a1 a ff:Observation ;
+    ff:aboutEvent ff:Event_E27668f64ca ;
+    ff:classifiedBy ff:ModelRun_7528f80ece1941c2b204ab44bbc9a028 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_8e5a62babfd249d08bc26344f07dce27 .
+
+ff:Obs_c74e67679abc44709de9aa238c22d5f6 a ff:Observation ;
+    ff:aboutEvent ff:Event_E0b810a07aa ;
+    ff:classifiedBy ff:ModelRun_97d9883c140341ee834c51783cb3018b ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_4d39239c19c1445685b85f226f3faac4 .
+
+ff:Obs_c9715271a33948f1897ec65f80a6526c a ff:Observation ;
+    ff:aboutEvent ff:Event_E1560f4ae3d ;
+    ff:classifiedBy ff:ModelRun_acec69807c054295b8e51ef91791c641 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_c010e539c67a45fbaa4c2210519c865b .
+
+ff:Obs_c9a6afab4db34a77b26e8d2e29055d3f a ff:Observation ;
+    ff:aboutEvent ff:Event_E2294748d46 ;
+    ff:classifiedBy ff:ModelRun_9756211de71b468680f2e9c22eccfd7c ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_88d1ac2e9fb04285ba48835c268f8061 .
+
+ff:Obs_ca4bb76874ec46c79f1f5643f7fdd649 a ff:Observation ;
+    ff:aboutEvent ff:Event_E48727cf9b6 ;
+    ff:classifiedBy ff:ModelRun_7ee674d176c44267ad0b8824584861ba ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_d771ef23a82b4bf69b8e18212e7b4a9f .
+
+ff:Obs_cb2bcfa783644de9afc41a8269ddb6a5 a ff:Observation ;
+    ff:aboutEvent ff:Event_ev_720224c36aaa ;
+    ff:classifiedBy ff:ModelRun_4f6d25dff2b54f43860ed6099825fcae ;
+    ff:hasModality ff:Modality_Audio .
+
+ff:Obs_cc27e80bf99049fd8d4549cf80995f9a a ff:Observation ;
+    ff:aboutEvent ff:Event_E11670477c1 ;
+    ff:classifiedBy ff:ModelRun_075f1580915b4095b3ad09f3070a49b3 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_1386cabb1ee44208956c3ef2bae32aac .
+
+ff:Obs_cc7a7c6975db40418e2ae4350bd21512 a ff:Observation ;
+    ff:aboutEvent ff:Event_E8acec6eedc ;
+    ff:classifiedBy ff:ModelRun_98f5009e702a40e3ab7f4fae59ffed20 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_384fdd76009c4503b411a6dd2b8185c0 .
+
+ff:Obs_cd9d2be3408f4cc28682d2fa26b094ed a ff:Observation ;
+    ff:aboutEvent ff:Event_E4f8a7fd994 ;
+    ff:classifiedBy ff:ModelRun_6ec801f43be942b4b40e0c7bb9c79dc0 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_e4942eaa96724847b9ca05d659de6406 .
+
+ff:Obs_ce3c64c7df9e45b3a87a476d89e4df4f a ff:Observation ;
+    ff:aboutEvent ff:Event_Eda9db5272e ;
+    ff:classifiedBy ff:ModelRun_1292fcf354714e60b1bd91ae5fc48798 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_1f4119e97bbb4e9696f8f355d23a6fcd .
+
+ff:Obs_cfc109a6b3ff4c93bd06a8622208cb11 a ff:Observation ;
+    ff:aboutEvent ff:Event_E9760b9afee ;
+    ff:classifiedBy ff:ModelRun_25552c8a0be84fe7b51409af14625382 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_6e5cab9ee29f48338d265fadc856c540 .
+
+ff:Obs_d27e913084f04777ad6cb5bb09a63721 a ff:Observation ;
+    ff:aboutEvent ff:Event_Ed55dc9711d ;
+    ff:classifiedBy ff:ModelRun_8c21efbd182d46f1b9fa0f8d80874182 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_93ad834b88994ab4a290523b9ebfadbe .
+
+ff:Obs_d3a4a0c96e0145cfa71f5cb7c3c28769 a ff:Observation ;
+    ff:aboutEvent ff:Event_E51a9cd327b ;
+    ff:classifiedBy ff:ModelRun_f1bfa74ce8384d899751f2a8fe68a2d4 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_0e33cc401e984ee79bceb49041553296 .
+
+ff:Obs_d471f90a66b44bcd8ec57970803b5d89 a ff:Observation ;
+    ff:aboutEvent ff:Event_E5f3c460d94 ;
+    ff:classifiedBy ff:ModelRun_3ccdda97c89c4911beafa84f06c2d6e4 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_b149ea868db34c08b9ab8d613b4e6f53 .
+
+ff:Obs_d77fa534807b48ecbd4cc53bb499f695 a ff:Observation ;
+    ff:aboutEvent ff:Event_Edec4c31ce8 ;
+    ff:classifiedBy ff:ModelRun_b894eb9523254bdbb5b40f30ac741b82 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_d8d7e81939a84776bc41446738959b46 .
+
+ff:Obs_d78168d9b13e4ddab2046e48cdfd6685 a ff:Observation ;
+    ff:aboutEvent ff:Event_ev_720224c36aaa ;
+    ff:classifiedBy ff:ModelRun_f81e0ab580a14954abbab5c028482e41 ;
+    ff:hasModality ff:Modality_Audio .
+
+ff:Obs_d8ad9983ade645ce921607497f35ff98 a ff:Observation ;
+    ff:aboutEvent ff:Event_Ea41728e9df ;
+    ff:classifiedBy ff:ModelRun_cea91b51741c45a881302de3829185f9 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_fd468e155fd64252a2d6f2d34c7cf54e .
+
+ff:Obs_d95e6082278543cf8412ace7038cac87 a ff:Observation ;
+    ff:aboutEvent ff:Event_E3f2e62e241 ;
+    ff:classifiedBy ff:ModelRun_33ab2e156a7c40d7affd38d5e2481268 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_a85bfa3906294111978307263fb21db9 .
+
+ff:Obs_d99fa671c63c4b659f87d5763578eb74 a ff:Observation ;
+    ff:aboutEvent ff:Event_E1d36a239f0 ;
+    ff:classifiedBy ff:ModelRun_8f9b10662857424a95f3480dc55e1153 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_d69f4d2b79e844a5ae6b2fb0841a5b2d .
+
+ff:Obs_da76a3fe9b8a425ea86f35afb0f18796 a ff:Observation ;
+    ff:aboutEvent ff:Event_ev_720224c36aaa ;
+    ff:classifiedBy ff:ModelRun_18facbf8ca994d63b47bd9ac2e412221 ;
+    ff:hasModality ff:Modality_Audio .
+
+ff:Obs_dc3ad4fc63524e1b853e8843c220b5e6 a ff:Observation ;
+    ff:aboutEvent ff:Event_E0172828435 ;
+    ff:classifiedBy ff:ModelRun_786b788a76d94068aa304af7346f6c79 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_eb37b879e60e411aa7bb9adf45a5123f .
+
+ff:Obs_dfd8609b4780426eafc64b20c244014e a ff:Observation ;
+    ff:aboutEvent ff:Event_E5e04633af5 ;
+    ff:classifiedBy ff:ModelRun_ca5af647237a4a1ba1c4e61cd4b11b5f ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_53050ebb16464abf8ed56a7b24b92c0a .
+
+ff:Obs_e051c569953a4ee39b4f03d1a554fb0f a ff:Observation ;
+    ff:aboutEvent ff:Event_E2d153110b8 ;
+    ff:classifiedBy ff:ModelRun_c912914a7094480a801b332d0fe018bd ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_d32348d9a610450d94bff31b90524687 .
+
+ff:Obs_e079a96fd0b24881bc4b1772bc60fb9a a ff:Observation ;
+    ff:aboutEvent ff:Event_Ec53da4dae8 ;
+    ff:classifiedBy ff:ModelRun_b212aaa59efa4e39bf8954ba559a7f66 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_1d05ee60b92e4002a35c58709f92546c .
+
+ff:Obs_e0a047a247b748d5ba917fdb02555be9 a ff:Observation ;
+    ff:aboutEvent ff:Event_E7f395ebf0e ;
+    ff:classifiedBy ff:ModelRun_97f7974434f8495991b98759ac38d80f ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_83f4f49ba2b14cb3b698376107516a53 .
+
+ff:Obs_e1812b549791494c818ea80a9f4c7b80 a ff:Observation ;
+    ff:aboutEvent ff:Event_E3fd32112d6 ;
+    ff:classifiedBy ff:ModelRun_38d1b743a73d464eb9c4356d306470e8 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_5456562203564ae0a3a7266bfe8f0717 .
+
+ff:Obs_e271e1afa48d40f2977c1b4135fda735 a ff:Observation ;
+    ff:aboutEvent ff:Event_E404853708f ;
+    ff:classifiedBy ff:ModelRun_ec9acea7dd8e4c15bc79f1bd41bcfe6b ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_23acf539ac244be9ae42f2d435e29b8a .
+
+ff:Obs_e29b0694d9bf4894884f0503b727855a a ff:Observation ;
+    ff:aboutEvent ff:Event_E9ed406a1af ;
+    ff:classifiedBy ff:ModelRun_8d9a3d16bf0641b5a2f3e403c29c8141 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_30ad6c47b12c451987540c50697d2c74 .
+
+ff:Obs_e2af07ad6f82414ab4120e8b297394d8 a ff:Observation ;
+    ff:aboutEvent ff:Event_Efa619865ef ;
+    ff:classifiedBy ff:ModelRun_e36a84e5781c4331bec49dd4dd61ea8a ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_5650b3550bc243338284dbee26b869f5 .
+
+ff:Obs_e34c0094965a4bfdaf2d39767f90fa1e a ff:Observation ;
+    ff:aboutEvent ff:Event_E85ab70d929 ;
+    ff:classifiedBy ff:ModelRun_5ed10e4d7db64a52923ebcde14554f89 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_cbbcf80a50f847d0ae49afa6ca20d188 .
+
+ff:Obs_e3621de0ade54b5287071f9b0d7316f3 a ff:Observation ;
+    ff:aboutEvent ff:Event_Ea01e5424de ;
+    ff:classifiedBy ff:ModelRun_417647d799ff45299d1b4c97ce1210e5 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_9c0c5eefb4ef485fa4494f1e6a391226 .
+
+ff:Obs_e3d34ebc0bca4ae1ba7df94800191fe4 a ff:Observation ;
+    ff:aboutEvent ff:Event_E77fcdb1464 ;
+    ff:classifiedBy ff:ModelRun_eb0c0f6b530b44d69392916863f70a65 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_b866160f4d754defbc1326757af9d855 .
+
+ff:Obs_e47c68de92c9438183de3969cd9f0844 a ff:Observation ;
+    ff:aboutEvent ff:Event_Ea67d9fb2a2 ;
+    ff:classifiedBy ff:ModelRun_0826706c12514930acbf608bb97829f7 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_9d7a1a326cfb42fda7048ad3b0002821 .
+
+ff:Obs_e5fb120683a34c6db62858c40452f25f a ff:Observation ;
+    ff:aboutEvent ff:Event_E5e04633af5 ;
+    ff:classifiedBy ff:ModelRun_da3256fb71774efbb3af5ad0bda83bbf ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_865b7781dc464c74883c714fd06e9883 .
+
+ff:Obs_e60286641da14b84b78496d56e30a5ba a ff:Observation ;
+    ff:aboutEvent ff:Event_E32a8625573 ;
+    ff:classifiedBy ff:ModelRun_80ba8a21d0144b7fab798ec5161d8843 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_2fd76b25902b41fb8f98a8649e3fe459 .
+
+ff:Obs_e62c5f37802b48af8d5b1a693b1966aa a ff:Observation ;
+    ff:aboutEvent ff:Event_ev_720224c36aaa ;
+    ff:classifiedBy ff:ModelRun_2b777a22d9114dca881fa1bc414007e2 ;
+    ff:hasModality ff:Modality_Audio .
+
+ff:Obs_e924df71c08c475ab40085b8272d9073 a ff:Observation ;
+    ff:aboutEvent ff:Event_E45a66c9af3 ;
+    ff:classifiedBy ff:ModelRun_7ecdb0a0171f4ef9802d58b55f9cec46 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_e7742d6c3df24237b5013547e3c937f2 .
+
+ff:Obs_eb583e2dadf14759a30306d6f1d4ac99 a ff:Observation ;
+    ff:aboutEvent ff:Event_Efa3ab19d30 ;
+    ff:classifiedBy ff:ModelRun_5891d475b17d416a8eaf92cdc7c4b6dd ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_f4c8c9ba702e40c59d665d6bdf84c8f7 .
+
+ff:Obs_ed191abe1ad34464aedd73521f6ef421 a ff:Observation ;
+    ff:aboutEvent ff:Event_E59f4cc0d16 ;
+    ff:classifiedBy ff:ModelRun_3fe07ae886224c2c943fb423e9dbb272 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_ce5913d00ba545c0ad8da7a1cacdc318 .
+
+ff:Obs_ed397442b94845d8948c9a224e5da162 a ff:Observation ;
+    ff:aboutEvent ff:Event_E25ba8954bd ;
+    ff:classifiedBy ff:ModelRun_cd98a35e366f4deda8d29e3f168f5ac4 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_2051a0712fbc48a694a5a7cd4a54d767 .
+
+ff:Obs_ee47f68fe80d4bf195c0e4d23edf98b2 a ff:Observation ;
+    ff:aboutEvent ff:Event_Ecd96f4faff ;
+    ff:classifiedBy ff:ModelRun_57e67dae6ce04fb0b0f1f5f08a37957d ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_9d9ae97077a44df0b29d91dc57a2fc37 .
+
+ff:Obs_ee6560f9520f4c6cb0912ceb1e9a5dd7 a ff:Observation ;
+    ff:aboutEvent ff:Event_Eb25d9de3cc ;
+    ff:classifiedBy ff:ModelRun_f160c58385694d4aa7e4fc1a7b80ef4c ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_c1958839a52f4b3080299a7417bc9f95 .
+
+ff:Obs_ef332c2df8784216ab1fa62efeff8cb3 a ff:Observation ;
+    ff:aboutEvent ff:Event_E32a8625573 ;
+    ff:classifiedBy ff:ModelRun_a8d3ef003b814dd08193765fefd10345 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_2e2a597a8c804f128f243ac5e274a39b .
+
+ff:Obs_ef58c3bff4f242d3a5f79713070b3bc1 a ff:Observation ;
+    ff:aboutEvent ff:Event_E2d46440af5 ;
+    ff:classifiedBy ff:ModelRun_93d0867988d642e49c8fd4790336aeb5 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_686b73dc146147b8a1ec94722818e501 .
+
+ff:Obs_f0d59a0178cd47598f3707bbc5468002 a ff:Observation ;
+    ff:aboutEvent ff:Event_E1a9ddab784 ;
+    ff:classifiedBy ff:ModelRun_2684393ad291446fb26b6c45eaff8717 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_9bfe02996f9246fb9ba7f0cb21e0c6a7 .
+
+ff:Obs_f167c13f6e884ce08b04783a676cd3fe a ff:Observation ;
+    ff:aboutEvent ff:Event_E2d153110b8 ;
+    ff:classifiedBy ff:ModelRun_19ff63cacffb4083bf59572c888d25ac ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_1f02e36c24334e4a870e2b0568273061 .
+
+ff:Obs_f1c2d0bb1a1941b9b00e6498d06dbcaa a ff:Observation ;
+    ff:aboutEvent ff:Event_Ee15a33898b ;
+    ff:classifiedBy ff:ModelRun_74698844953e4baba4c462faff40c4d8 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_ed88df3c30f4467ba486dbdb915773b1 .
+
+ff:Obs_f2953c59c15d4dcf9daaafc86e2fa768 a ff:Observation ;
+    ff:aboutEvent ff:Event_Ea0e845db12 ;
+    ff:classifiedBy ff:ModelRun_4ba044ee930e45638788cba1b84b15c8 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_5eedf80d08c246f5a9b95c91118cabb0 .
+
+ff:Obs_f32e63837132466e866a02889be7de36 a ff:Observation ;
+    ff:aboutEvent ff:Event_Ea54c34f5bf ;
+    ff:classifiedBy ff:ModelRun_e7286d55896647cc896a00a218b18e82 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_ced73bfb81af4de69dfde40383392eec .
+
+ff:Obs_f35367f6a91d42aa9388d888ab428df3 a ff:Observation ;
+    ff:aboutEvent ff:Event_Eb2380d5dc7 ;
+    ff:classifiedBy ff:ModelRun_9abbce5b2bb34c3588dbd8f05ca8eaa2 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_8e9929b5dd4142a8a70461950cf5a26a .
+
+ff:Obs_f45f6e51294c48518a618b076ce29347 a ff:Observation ;
+    ff:aboutEvent ff:Event_E0e4e0da890 ;
+    ff:classifiedBy ff:ModelRun_f68f8e4946dd45a89b0beddbcb848735 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_28cf3ff6dc78439bb4904e58dddb1ddf .
+
+ff:Obs_f4c0f3abe9d94f0f815f5d1ec53cbab2 a ff:Observation ;
+    ff:aboutEvent ff:Event_E1a9ddab784 ;
+    ff:classifiedBy ff:ModelRun_bfdf3fb418f1488eae6c0eb921ce433d ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_a101b495b9dd417f8a44d31e09633b15 .
+
+ff:Obs_f5c00ff3ac6547018532e6ef259833bb a ff:Observation ;
+    ff:aboutEvent ff:Event_E08da93f359 ;
+    ff:classifiedBy ff:ModelRun_5d27b0a7a4e04f8c9398078844c9b332 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_43f6dc19e88b47649a5a40a6055576ef .
+
+ff:Obs_f764b058449143899d64ff72d4985160 a ff:Observation ;
+    ff:aboutEvent ff:Event_Ef0fff0fbd1 ;
+    ff:classifiedBy ff:ModelRun_cadf857bf83c4953ab80c73712311834 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_d478fa38903b4acab7d71ef40a9aeefc .
+
+ff:Obs_f7a6e94097c143faa5af98a7d0b5a9f0 a ff:Observation ;
+    ff:aboutEvent ff:Event_E23bdced2eb ;
+    ff:classifiedBy ff:ModelRun_46374d19d44a4e1b9c081030a053f732 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_3c464c649b9146958bd88331d97f0ad9 .
+
+ff:Obs_f89f834c71f7493a8f86a1def6e89a89 a ff:Observation ;
+    ff:aboutEvent ff:Event_E0bc04ca988 ;
+    ff:classifiedBy ff:ModelRun_3a1509a6629e4061be6ed87a9d26cfc4 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_7832b9be49a644519ce318c08c6da7eb .
+
+ff:Obs_f9cc9c5e89d54bab834c0304c7b12dfd a ff:Observation ;
+    ff:aboutEvent ff:Event_E45f01c74e5 ;
+    ff:classifiedBy ff:ModelRun_45f2a8adfaaa42c6abed4b67bfb4e81b ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_bdfff77be56b4f12a57f9a4eb8ddca08 .
+
+ff:Obs_fb3bc3b1db3c428a96a66f3df8488881 a ff:Observation ;
+    ff:aboutEvent ff:Event_Eb154f38ac8 ;
+    ff:classifiedBy ff:ModelRun_c1f067a76eb143e7a7f213499ea3b0c1 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_58da11b8ac8f498480455586f4085738 .
+
+ff:Obs_fb43f70f3efb450eb7402e818a2a865c a ff:Observation ;
+    ff:aboutEvent ff:Event_ev_720224c36aaa ;
+    ff:classifiedBy ff:ModelRun_46af2a770e504d749d9b0007278d00b5 ;
+    ff:hasModality ff:Modality_Audio .
+
+ff:Obs_fb4ebb4c712745fc9d20d446795863b6 a ff:Observation ;
+    ff:aboutEvent ff:Event_Efa3ab19d30 ;
+    ff:classifiedBy ff:ModelRun_811407851f8b468cb0068d2d570eba3c ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_81bb412d131a43f3a4c891944a85180c .
+
+ff:Obs_fb573aca1c6a43d69b16970fc5527e0d a ff:Observation ;
+    ff:aboutEvent ff:Event_E9ed406a1af ;
+    ff:classifiedBy ff:ModelRun_f095f126053b47338284ea5e95ae9693 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_de7f0d831034440c8e49253ced514d20 .
+
+ff:Obs_fd79be7e48f94ee0b34dd028d261be17 a ff:Observation ;
+    ff:aboutEvent ff:Event_E8ecab06a57 ;
+    ff:classifiedBy ff:ModelRun_383f46c09bd0402ab1bdbbd30debf001 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_2553c6b3baa24707b40e85d26ed53fa8 .
+
+ff:Obs_fdd679d3cff64964bc6cb0b0e33b2602 a ff:Observation ;
+    ff:aboutEvent ff:Event_E66f6ff6636 ;
+    ff:classifiedBy ff:ModelRun_ee2c0c7b1cc442b29457f6721808e5b1 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_cc984ad0be0a49c8a0dd30a52a8ce472 .
+
+ff:Obs_fe07a4c6f41947e3b49fc117081ed3cc a ff:Observation ;
+    ff:aboutEvent ff:Event_E4565111b6c ;
+    ff:classifiedBy ff:ModelRun_09b0b8b03f064d0190efb8f879a6e70b ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_de67df0d3f1f4d00b531a12cbd4e961e .
+
+ff:Obs_fea21d91bbfd41e98ab47bbc7cae58ba a ff:Observation ;
+    ff:aboutEvent ff:Event_E860baa88c3 ;
+    ff:classifiedBy ff:ModelRun_e9eb75b989134071a6ec411525e868cc ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_5b5305c57d1d46f1a85f58c46932da9f .
+
+ff:Obs_fedd75f50c3d4d4d8ccfe0c8166fc175 a ff:Observation ;
+    ff:aboutEvent ff:Event_E6d8f7dbc41 ;
+    ff:classifiedBy ff:ModelRun_8a82dfa117a8486486174c4d5bd1b3f2 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_d59f21b891a94558b1e417520b5399b9 .
+
+ff:Obs_ffc8ab4d022b45f08cd6a462cdb34284 a ff:Observation ;
+    ff:aboutEvent ff:Event_Ec68a2281df ;
+    ff:classifiedBy ff:ModelRun_8a4edbedb9e844288efd639c7807d9b3 ;
+    ff:hasModality ff:Modality_Tabular ;
+    time:hasTime ff:Instant_f5e28dffca58456aa95df70dcefe4a7b .
+
+ff:WildfireEvent a owl:Class ;
+    rdfs:label "Wildfire Event" ;
+    rdfs:subClassOf ff:Event ;
+    owl:equivalentClass fire:Wildfire .
+
+sosa:hasResult a owl:ObjectProperty .
+
+ff:Event_E005e6037a8 a ff:Event ;
+    ff:hasObservation ff:Obs_78198ca2ef584dfa93eeabbb76542f25,
+        ff:Obs_994636803ef548e691e7e77b2923e486 .
+
+ff:Event_E0172828435 a ff:Event ;
+    ff:hasObservation ff:Obs_523ab9e92b744e68a49ff122b32dea05,
+        ff:Obs_dc3ad4fc63524e1b853e8843c220b5e6 .
+
+ff:Event_E08da93f359 a ff:Event ;
+    ff:hasObservation ff:Obs_3c2ff20af0d943e7bedb77b03521698d,
+        ff:Obs_f5c00ff3ac6547018532e6ef259833bb .
+
+ff:Event_E0b810a07aa a ff:Event ;
+    ff:hasObservation ff:Obs_83f2d6584e90494ba6074a7cdbe3c442,
+        ff:Obs_c74e67679abc44709de9aa238c22d5f6 .
+
+ff:Event_E0b8ae2cb61 a ff:Event ;
+    ff:hasObservation ff:Obs_7ae8b5c27ee44ef49bf1ad0608f3a83d,
+        ff:Obs_94f7f3fca1494bbe8c1607a96ddf4e3c .
+
+ff:Event_E0bc04ca988 a ff:Event ;
+    ff:hasObservation ff:Obs_1d3294291bf44cc9b714ea582d1fa3b2,
+        ff:Obs_f89f834c71f7493a8f86a1def6e89a89 .
+
+ff:Event_E0dad83a571 a ff:Event ;
+    ff:hasObservation ff:Obs_1b6b4656321e4fb0839eb8bf0295981c,
+        ff:Obs_5a0bee575cb7432c8608d05c811dcd58 .
+
+ff:Event_E0e4e0da890 a ff:Event ;
+    ff:hasObservation ff:Obs_62348803d811471888fb22d2e2185525,
+        ff:Obs_f45f6e51294c48518a618b076ce29347 .
+
+ff:Event_E11670477c1 a ff:Event ;
+    ff:hasObservation ff:Obs_adeb36e97ca8431f9c808c4cdeca6bba,
+        ff:Obs_cc27e80bf99049fd8d4549cf80995f9a .
+
+ff:Event_E12ba7f95d8 a ff:Event ;
+    ff:hasObservation ff:Obs_6ffeba5dac694d04983a69e99265856d,
+        ff:Obs_79d98c2bdced4034940c4744b4aa55e5 .
+
+ff:Event_E1328e86e30 a ff:Event ;
+    ff:hasObservation ff:Obs_55850238f0af4e46a76431b01e9cd310,
+        ff:Obs_9121d697e9f3457baafe36746c63204e .
+
+ff:Event_E1560f4ae3d a ff:Event ;
+    ff:hasObservation ff:Obs_7f9e2e90220d4e3a8ddc2d9a821ccee3,
+        ff:Obs_c9715271a33948f1897ec65f80a6526c .
+
+ff:Event_E1728958423 a ff:Event ;
+    ff:hasObservation ff:Obs_73d5e560637e422e8f3b1a6b04ff7a95,
+        ff:Obs_a541c098eef540ec899950153fad93d4 .
+
+ff:Event_E17a24b2637 a ff:Event ;
+    ff:hasObservation ff:Obs_182228b0a6b940309d18880747c01aa3,
+        ff:Obs_511019b20e834ab19ce40711cbf85892 .
+
+ff:Event_E1a9ddab784 a ff:Event ;
+    ff:hasObservation ff:Obs_f0d59a0178cd47598f3707bbc5468002,
+        ff:Obs_f4c0f3abe9d94f0f815f5d1ec53cbab2 .
+
+ff:Event_E1d36a239f0 a ff:Event ;
+    ff:hasObservation ff:Obs_66b779a6ab804df080c641ce34c6f092,
+        ff:Obs_d99fa671c63c4b659f87d5763578eb74 .
+
+ff:Event_E1ea2807270 a ff:Event ;
+    ff:hasObservation ff:Obs_70c26974db5e43eb961809b43005318e,
+        ff:Obs_b6b0cf27b40b410680a364a27fdc61ac .
+
+ff:Event_E2105dbd8a5 a ff:Event ;
+    ff:hasObservation ff:Obs_0fef8158ebdb414981c462530e6c89e1,
+        ff:Obs_97aa70c13a4d44bc906e6f817ad12987 .
+
+ff:Event_E213eae004c a ff:Event ;
+    ff:hasObservation ff:Obs_09d5ee49021346d096f021c26170be7c,
+        ff:Obs_3a7369583e2f43178acb284a7f12626b .
+
+ff:Event_E217133462a a ff:Event ;
+    ff:hasObservation ff:Obs_38e27b88fbd04d9889018b4fde94cd7e,
+        ff:Obs_76aa730714e24c639c7b5e96a81a3483 .
+
+ff:Event_E2294748d46 a ff:Event ;
+    ff:hasObservation ff:Obs_c2fe305300cc44a1982af90ed932e804,
+        ff:Obs_c9a6afab4db34a77b26e8d2e29055d3f .
+
+ff:Event_E23bdced2eb a ff:Event ;
+    ff:hasObservation ff:Obs_5faafbcbd13644638b487b0562ae478f,
+        ff:Obs_f7a6e94097c143faa5af98a7d0b5a9f0 .
+
+ff:Event_E25ba8954bd a ff:Event ;
+    ff:hasObservation ff:Obs_74ddbd2d524c477d9ddad2e9292d9e2e,
+        ff:Obs_ed397442b94845d8948c9a224e5da162 .
+
+ff:Event_E27668f64ca a ff:Event ;
+    ff:hasObservation ff:Obs_902745df849642e397374b499d2ee741,
+        ff:Obs_c6bfd9fe9db64f48adfb99519468e5a1 .
+
+ff:Event_E27f0da992d a ff:Event ;
+    ff:hasObservation ff:Obs_9b58fb2457924ad09c6ffced004a1a87,
+        ff:Obs_a45ade10f1cc47dd9c5548ccac3f31af .
+
+ff:Event_E282f354f5b a ff:Event ;
+    ff:hasObservation ff:Obs_ba43a37628a446cf87013f6d659ee912,
+        ff:Obs_c4e61c6a4dba4b94826dd6bd617a0a6f .
+
+ff:Event_E2982d16181 a ff:Event ;
+    ff:hasObservation ff:Obs_2679ebb4e2f54a2b8fb8e4863a7ab681,
+        ff:Obs_2c593e3cc7f44778a66a5869c5327ebd .
+
+ff:Event_E2b538652f7 a ff:Event ;
+    ff:hasObservation ff:Obs_4c5ac7b1a8a34810beccba271ad0341b,
+        ff:Obs_a084f4a19bd644faaaf27cff45503c60 .
+
+ff:Event_E2d153110b8 a ff:Event ;
+    ff:hasObservation ff:Obs_e051c569953a4ee39b4f03d1a554fb0f,
+        ff:Obs_f167c13f6e884ce08b04783a676cd3fe .
+
+ff:Event_E2d46440af5 a ff:Event ;
+    ff:hasObservation ff:Obs_c4d9e46dc21f462aa4712b564a1b6c99,
+        ff:Obs_ef58c3bff4f242d3a5f79713070b3bc1 .
+
+ff:Event_E32a8625573 a ff:Event ;
+    ff:hasObservation ff:Obs_e60286641da14b84b78496d56e30a5ba,
+        ff:Obs_ef332c2df8784216ab1fa62efeff8cb3 .
+
+ff:Event_E3f2e62e241 a ff:Event ;
+    ff:hasObservation ff:Obs_7ae2494272aa49d3ae228076dc66cd96,
+        ff:Obs_d95e6082278543cf8412ace7038cac87 .
+
+ff:Event_E3fd32112d6 a ff:Event ;
+    ff:hasObservation ff:Obs_a4cc7fc8b75f40f4a34d4a882d3271d9,
+        ff:Obs_e1812b549791494c818ea80a9f4c7b80 .
+
+ff:Event_E404853708f a ff:Event ;
+    ff:hasObservation ff:Obs_5a548306f4ff4565b352e0bcbad0acc4,
+        ff:Obs_e271e1afa48d40f2977c1b4135fda735 .
+
+ff:Event_E445c47059c a ff:Event ;
+    ff:hasObservation ff:Obs_0056b3fba48a407b8fae6b959cf46db8,
+        ff:Obs_6c32b9a272c84d2b8eeb6e32c8ecbcd5 .
+
+ff:Event_E4565111b6c a ff:Event ;
+    ff:hasObservation ff:Obs_c144ebdfe17b446d96505fc98e5f617b,
+        ff:Obs_fe07a4c6f41947e3b49fc117081ed3cc .
+
+ff:Event_E45a66c9af3 a ff:Event ;
+    ff:hasObservation ff:Obs_5828ec8d529844799e2f709ec9b13f1b,
+        ff:Obs_e924df71c08c475ab40085b8272d9073 .
+
+ff:Event_E45f01c74e5 a ff:Event ;
+    ff:hasObservation ff:Obs_299c487fbc49470eb0ba9e7697d9a8b2,
+        ff:Obs_f9cc9c5e89d54bab834c0304c7b12dfd .
+
+ff:Event_E48727cf9b6 a ff:Event ;
+    ff:hasObservation ff:Obs_b7844bf3fba44e31beed8d3778ec6a1d,
+        ff:Obs_ca4bb76874ec46c79f1f5643f7fdd649 .
+
+ff:Event_E4d3cdb65ac a ff:Event ;
+    ff:hasObservation ff:Obs_701d0bc7f99447e38df57401b8e56aca,
+        ff:Obs_74f87033f93d4737ba919a758fa33dc3 .
+
+ff:Event_E4f8a7fd994 a ff:Event ;
+    ff:hasObservation ff:Obs_3d2da43dc89a4024a6824e7b26c7aded,
+        ff:Obs_cd9d2be3408f4cc28682d2fa26b094ed .
+
+ff:Event_E51a9cd327b a ff:Event ;
+    ff:hasObservation ff:Obs_8178697ee76d41ddab82c0376975d2f5,
+        ff:Obs_d3a4a0c96e0145cfa71f5cb7c3c28769 .
+
+ff:Event_E5284aa3e8c a ff:Event ;
+    ff:hasObservation ff:Obs_062d7b9cefe34ee6858c202ecb4d031c,
+        ff:Obs_5cee5197e42e44fcb27549afa6265ecf .
+
+ff:Event_E536ce95552 a ff:Event ;
+    ff:hasObservation ff:Obs_302c888ef54146b683262be7d7ae5634,
+        ff:Obs_96d27b46e7084f059fbb689e697d2bf0 .
+
+ff:Event_E5386a8505d a ff:Event ;
+    ff:hasObservation ff:Obs_33d54f3670b8470790763192a04f4974,
+        ff:Obs_7bae1fb65d56456db28fe33f8f13aec2 .
+
+ff:Event_E552ee68610 a ff:Event ;
+    ff:hasObservation ff:Obs_83e0e08ab43c48738761dc7e9287ab2e,
+        ff:Obs_87b0c2bd28c9417ca760db73d7da8c98 .
+
+ff:Event_E55f7d9909a a ff:Event ;
+    ff:hasObservation ff:Obs_425788cbda9643dcb64b4f6345dcaa1f,
+        ff:Obs_789a383e0f0a400e9d4758f963a74ce6 .
+
+ff:Event_E59f4cc0d16 a ff:Event ;
+    ff:hasObservation ff:Obs_26494c2cdd994511a46c4ab98e958973,
+        ff:Obs_ed191abe1ad34464aedd73521f6ef421 .
+
+ff:Event_E5a4286da1b a ff:Event ;
+    ff:hasObservation ff:Obs_3aef9d62ccf0422886c28f2cd08e8509,
+        ff:Obs_617d4c4ff0654bcdb58bf2331d4f18ea .
+
+ff:Event_E5e04633af5 a ff:Event ;
+    ff:hasObservation ff:Obs_dfd8609b4780426eafc64b20c244014e,
+        ff:Obs_e5fb120683a34c6db62858c40452f25f .
+
+ff:Event_E5eeb6371a6 a ff:Event ;
+    ff:hasObservation ff:Obs_0816494c3b1248fc9eaa4c78f8010e6c,
+        ff:Obs_49837500fecd495ab14230eda4658524 .
+
+ff:Event_E5f3c460d94 a ff:Event ;
+    ff:hasObservation ff:Obs_3228fbb0718345dc93c055364d6d8c0a,
+        ff:Obs_d471f90a66b44bcd8ec57970803b5d89 .
+
+ff:Event_E66f6ff6636 a ff:Event ;
+    ff:hasObservation ff:Obs_ae275b65cf184edeb756ffdfbe723f32,
+        ff:Obs_fdd679d3cff64964bc6cb0b0e33b2602 .
+
+ff:Event_E69da4cf0e9 a ff:Event ;
+    ff:hasObservation ff:Obs_6bff425456784db7bc57157ad8ed8837,
+        ff:Obs_8f79f9df1f7d42c391091fbceda8d612 .
+
+ff:Event_E6cbc9bbb2f a ff:Event ;
+    ff:hasObservation ff:Obs_16044304eee14ba5b40ceed0487a5eda,
+        ff:Obs_9b0cd056c7eb49059d51e0a94cdbb06d .
+
+ff:Event_E6d8f7dbc41 a ff:Event ;
+    ff:hasObservation ff:Obs_c1160e19ea9647f09cbc0eb125e9df1d,
+        ff:Obs_fedd75f50c3d4d4d8ccfe0c8166fc175 .
+
+ff:Event_E73b39e0591 a ff:Event ;
+    ff:hasObservation ff:Obs_08e85c8027c74d02b1796aec9b6fbb9a,
+        ff:Obs_a5fe2ee962c94eea853aa3d2e8896953 .
+
+ff:Event_E77fcdb1464 a ff:Event ;
+    ff:hasObservation ff:Obs_a7fc9d5343474301a353e1234ee7fc4f,
+        ff:Obs_e3d34ebc0bca4ae1ba7df94800191fe4 .
+
+ff:Event_E7f395ebf0e a ff:Event ;
+    ff:hasObservation ff:Obs_5602c2e87c5945f9bf089ae5e31a3882,
+        ff:Obs_e0a047a247b748d5ba917fdb02555be9 .
+
+ff:Event_E81b15ff554 a ff:Event ;
+    ff:hasObservation ff:Obs_16d54cfbef264c43a2d82030724cf2c2,
+        ff:Obs_8ef236e301b44f0da5513cd09da194fc .
+
+ff:Event_E8394ff983e a ff:Event ;
+    ff:hasObservation ff:Obs_3fbe313b9dfd4ac7bd66aa8f574b06e1,
+        ff:Obs_5f1f7ece05a34e7a88ad79a32219bfa6 .
+
+ff:Event_E83d7ca0c2f a ff:Event ;
+    ff:hasObservation ff:Obs_9a440ba05ed44c619b44df0a3a1ba469,
+        ff:Obs_a4794faffe4a4ffc82eef42fa7bd3a1d .
+
+ff:Event_E8467ba5c05 a ff:Event ;
+    ff:hasObservation ff:Obs_1d799b82ecab4af4bda7d163c567632b,
+        ff:Obs_473a49ab33b247769303380c69a9b570 .
+
+ff:Event_E8508111990 a ff:Event ;
+    ff:hasObservation ff:Obs_852d2e1e86424fba8f5ad84a410f1d35,
+        ff:Obs_b566590ac6444b608d254bd1ebceb3ad .
+
+ff:Event_E85ab70d929 a ff:Event ;
+    ff:hasObservation ff:Obs_92919f5ebe4e4a3c893b7789e89a9a4e,
+        ff:Obs_e34c0094965a4bfdaf2d39767f90fa1e .
+
+ff:Event_E85be6c27a6 a ff:Event ;
+    ff:hasObservation ff:Obs_5814bd1aa76e40d688cf8b528548dae2,
+        ff:Obs_7f4db758500b470488d943ce6a846c95 .
+
+ff:Event_E860baa88c3 a ff:Event ;
+    ff:hasObservation ff:Obs_8ea55cda100c4fe08f6f899b1180a878,
+        ff:Obs_fea21d91bbfd41e98ab47bbc7cae58ba .
+
+ff:Event_E895b7e4c4b a ff:Event ;
+    ff:hasObservation ff:Obs_3e58a1f7d3d24eb082a4df83820c34f3,
+        ff:Obs_a0995d47d2c64177b15172164489fa38 .
+
+ff:Event_E8acec6eedc a ff:Event ;
+    ff:hasObservation ff:Obs_a4b2c4923b074c71a752ada4bd76e5f8,
+        ff:Obs_cc7a7c6975db40418e2ae4350bd21512 .
+
+ff:Event_E8b3360c910 a ff:Event ;
+    ff:hasObservation ff:Obs_1357aec343e840d1a2cefc562dd565c3,
+        ff:Obs_3e3ccd230f7341688e88d152c7f008a7 .
+
+ff:Event_E8ce4bfeecc a ff:Event ;
+    ff:hasObservation ff:Obs_0d080d1c02f24cf8b220b05a4a038263,
+        ff:Obs_c64ced69470b42a28d418d9c8e12293f .
+
+ff:Event_E8ecab06a57 a ff:Event ;
+    ff:hasObservation ff:Obs_910a6baad03647c8b7a925411113dbcd,
+        ff:Obs_fd79be7e48f94ee0b34dd028d261be17 .
+
+ff:Event_E8f09ca30e8 a ff:Event ;
+    ff:hasObservation ff:Obs_057b1a27338a43a2b117d155021bcdef,
+        ff:Obs_6308f45e1d9745c2823d5e8d26e184da .
+
+ff:Event_E91f25a24ce a ff:Event ;
+    ff:hasObservation ff:Obs_20d8c03e402f43d78da6971859711354,
+        ff:Obs_6e7b8acb346846b292f2504c4abac4f2 .
+
+ff:Event_E9760b9afee a ff:Event ;
+    ff:hasObservation ff:Obs_ac01ef0917554acdb625ca7409df679b,
+        ff:Obs_cfc109a6b3ff4c93bd06a8622208cb11 .
+
+ff:Event_E985f224bc5 a ff:Event ;
+    ff:hasObservation ff:Obs_2248247c742a4122a154820f0e1b9617,
+        ff:Obs_a39add2d7c53463593b42500f094a75d .
+
+ff:Event_E98ccb92683 a ff:Event ;
+    ff:hasObservation ff:Obs_5e1f1112c23f4e9382600a52eaa4c5fe,
+        ff:Obs_70d4888f4cae4e6e8db7a0a0ab20ceb9 .
+
+ff:Event_E994aede840 a ff:Event ;
+    ff:hasObservation ff:Obs_0a590748d90f488da8c66811c611562c,
+        ff:Obs_90f0531ee556465c93a2f3ff91396480 .
+
+ff:Event_E9ed406a1af a ff:Event ;
+    ff:hasObservation ff:Obs_e29b0694d9bf4894884f0503b727855a,
+        ff:Obs_fb573aca1c6a43d69b16970fc5527e0d .
+
+ff:Event_E9fd3b970de a ff:Event ;
+    ff:hasObservation ff:Obs_aa1b553422e349c097e1dc71de5e666e,
+        ff:Obs_c2035496120a4aea826aa17d4f488594 .
+
+ff:Event_Ea01e5424de a ff:Event ;
+    ff:hasObservation ff:Obs_181c801022674daba090c4ed20e4fd5c,
+        ff:Obs_e3621de0ade54b5287071f9b0d7316f3 .
+
+ff:Event_Ea0e845db12 a ff:Event ;
+    ff:hasObservation ff:Obs_aee0b2778bbe48d69a8722bd31e13197,
+        ff:Obs_f2953c59c15d4dcf9daaafc86e2fa768 .
+
+ff:Event_Ea128d00113 a ff:Event ;
+    ff:hasObservation ff:Obs_a8b3f3b32b0d4dc1b14b4b6e2a157a5e,
+        ff:Obs_bf4a27c16f844401b0a4a6c929cec658 .
+
+ff:Event_Ea41728e9df a ff:Event ;
+    ff:hasObservation ff:Obs_66d6c296768d499fb2a8b69125f1d096,
+        ff:Obs_d8ad9983ade645ce921607497f35ff98 .
+
+ff:Event_Ea4e8f6a3ac a ff:Event ;
+    ff:hasObservation ff:Obs_38cc4ebe44a5462a9ec3dcc827fb9ee3,
+        ff:Obs_aac15aee59de47429c190640a1bc10fd .
+
+ff:Event_Ea54c34f5bf a ff:Event ;
+    ff:hasObservation ff:Obs_0f05aa1f84d64365bdf43a99d0085b16,
+        ff:Obs_f32e63837132466e866a02889be7de36 .
+
+ff:Event_Ea5742df917 a ff:Event ;
+    ff:hasObservation ff:Obs_4292a4b3bc8446438cc573691ba65f2c,
+        ff:Obs_b632a045a2b449d19d51049e3e8eddb7 .
+
+ff:Event_Ea67d9fb2a2 a ff:Event ;
+    ff:hasObservation ff:Obs_bd504d0cdefe401eb98cc026db6ad609,
+        ff:Obs_e47c68de92c9438183de3969cd9f0844 .
+
+ff:Event_Eab832ce0d8 a ff:Event ;
+    ff:hasObservation ff:Obs_2059eaf2ed314991b36598c1e913e6d6,
+        ff:Obs_644781e7eda442f491cf0fb207701d99 .
+
+ff:Event_Ead08ad6d59 a ff:Event ;
+    ff:hasObservation ff:Obs_77283f8ebf2f4784a344fcab39b67ec4,
+        ff:Obs_b441cc26606e4e73b9a7b0823cf8e849 .
+
+ff:Event_Ead338ae4e7 a ff:Event ;
+    ff:hasObservation ff:Obs_828fdc992f9e4c2fbe74cb77b3fff815,
+        ff:Obs_93a7d0fed66949d59c54c9dbc2a7f995 .
+
+ff:Event_Eb154f38ac8 a ff:Event ;
+    ff:hasObservation ff:Obs_0543eb6a756344e78d3b9dd484288699,
+        ff:Obs_fb3bc3b1db3c428a96a66f3df8488881 .
+
+ff:Event_Eb2380d5dc7 a ff:Event ;
+    ff:hasObservation ff:Obs_a3734a4f45e24705a366f574e13f8cb2,
+        ff:Obs_f35367f6a91d42aa9388d888ab428df3 .
+
+ff:Event_Eb25d9de3cc a ff:Event ;
+    ff:hasObservation ff:Obs_9b9ba9de60264196a88e56807e494984,
+        ff:Obs_ee6560f9520f4c6cb0912ceb1e9a5dd7 .
+
+ff:Event_Eb3b8cd9bf1 a ff:Event ;
+    ff:hasObservation ff:Obs_27b10359c61347d99bbf3d10a369208a,
+        ff:Obs_808b37d916c24e4d847de6867c664536 .
+
+ff:Event_Eb48c7aa87d a ff:Event ;
+    ff:hasObservation ff:Obs_4c81b14e1fc74766bdca2847f25a9c93,
+        ff:Obs_b8c9db2e05cb457fa2d5944fda837a8e .
+
+ff:Event_Ebdb1453dcd a ff:Event ;
+    ff:hasObservation ff:Obs_0b5260844a62427c903ebe9117294c91,
+        ff:Obs_46618323d94c40438d6b9a185d0850df .
+
+ff:Event_Ec34ae536b2 a ff:Event ;
+    ff:hasObservation ff:Obs_1b1b1aa70663416ab2cd2e66c016e365,
+        ff:Obs_7baf3cf5e37d46da8ee5860c2bb42403 .
+
+ff:Event_Ec53da4dae8 a ff:Event ;
+    ff:hasObservation ff:Obs_68a219fee3ad4b739eb71ecf5cd80d4c,
+        ff:Obs_e079a96fd0b24881bc4b1772bc60fb9a .
+
+ff:Event_Ec5dcd83d42 a ff:Event ;
+    ff:hasObservation ff:Obs_1ff1ccc595b84ad387316c33125ca1b6,
+        ff:Obs_6716393e868744a69a513113451906df .
+
+ff:Event_Ec68a2281df a ff:Event ;
+    ff:hasObservation ff:Obs_389f8ceaec1b46bf92b4635d1f4269a4,
+        ff:Obs_ffc8ab4d022b45f08cd6a462cdb34284 .
+
+ff:Event_Ec694f47d21 a ff:Event ;
+    ff:hasObservation ff:Obs_06029f1227e3486d9804ea2f5c7f8ffe,
+        ff:Obs_335c284df0ad414baadf7c02c08cede5 .
+
+ff:Event_Ec8b8bfcc7d a ff:Event ;
+    ff:hasObservation ff:Obs_2a6c0a56bfc648edb678957cb0ad4ffa,
+        ff:Obs_af1d2a5ae36c49f69f1f880e46a665d6 .
+
+ff:Event_Ecb652f2bd9 a ff:Event ;
+    ff:hasObservation ff:Obs_b808ec235122424189fc11581203f446,
+        ff:Obs_bd1df9c16a954672b6a7e34df4e2a119 .
+
+ff:Event_Ecd96f4faff a ff:Event ;
+    ff:hasObservation ff:Obs_b9a40d281492435aaa32bfb7755cd90b,
+        ff:Obs_ee47f68fe80d4bf195c0e4d23edf98b2 .
+
+ff:Event_Ed2b3b3294a a ff:Event ;
+    ff:hasObservation ff:Obs_3da5f5ff2bbb41a696a03ad3c91eef5f,
+        ff:Obs_52bc410e5b44441c8fcbd4c271b86f57 .
+
+ff:Event_Ed46203e5cd a ff:Event ;
+    ff:hasObservation ff:Obs_1195fd80da2f45e383bddcf87f068983,
+        ff:Obs_6373e0dd874a4c54abaae3051af060aa .
+
+ff:Event_Ed50e3b5582 a ff:Event ;
+    ff:hasObservation ff:Obs_4726dba252fb49a2819a3a690d4b026e,
+        ff:Obs_a934483c5dc84e9db674ac463499c9a4 .
+
+ff:Event_Ed55dc9711d a ff:Event ;
+    ff:hasObservation ff:Obs_7d022b581a594ed7b571c877be157122,
+        ff:Obs_d27e913084f04777ad6cb5bb09a63721 .
+
+ff:Event_Ed63a1ec702 a ff:Event ;
+    ff:hasObservation ff:Obs_0c65864360844b19b38229668440a897,
+        ff:Obs_81f7a47bb6d546abb8f2f8d094e8128d .
+
+ff:Event_Ed90f88effb a ff:Event ;
+    ff:hasObservation ff:Obs_687edaa47d8947c9a34957913d55c6e3,
+        ff:Obs_89383ed9416b4f66a1f6fde4ef8d5f1e .
+
+ff:Event_Ed9e57c3829 a ff:Event ;
+    ff:hasObservation ff:Obs_04b22dcfce5c4c1680eb89e0925cd269,
+        ff:Obs_8c0e3a14f92a4b15b090824f3a5ee729 .
+
+ff:Event_Eda9db5272e a ff:Event ;
+    ff:hasObservation ff:Obs_465b105feebd4056badc056303ac486b,
+        ff:Obs_ce3c64c7df9e45b3a87a476d89e4df4f .
+
+ff:Event_Edec4c31ce8 a ff:Event ;
+    ff:hasObservation ff:Obs_61e0508ba84549b38ab4ba3d42d0c393,
+        ff:Obs_d77fa534807b48ecbd4cc53bb499f695 .
+
+ff:Event_Ee15a33898b a ff:Event ;
+    ff:hasObservation ff:Obs_71d78cb1f9094c399e8dcfda27a71b15,
+        ff:Obs_f1c2d0bb1a1941b9b00e6498d06dbcaa .
+
+ff:Event_Ee6ad1dbc68 a ff:Event ;
+    ff:hasObservation ff:Obs_121a9aa7137a480d89bd91bcbc9b44e8,
+        ff:Obs_68872e3ac0bb49348c06d968d3cf39e5 .
+
+ff:Event_Eedd5f0b65c a ff:Event ;
+    ff:hasObservation ff:Obs_42151cede5cf420a94e2bd7d6bc9197f,
+        ff:Obs_b3af64d8defb49e592761a6581fa5bd1 .
+
+ff:Event_Eef6cbbb3b3 a ff:Event ;
+    ff:hasObservation ff:Obs_60ea61653c9240deaad6cb4ca3398fbf,
+        ff:Obs_9bffa9c560a84c3e81703dce98fb50d3 .
+
+ff:Event_Ef0fff0fbd1 a ff:Event ;
+    ff:hasObservation ff:Obs_9b9faed943ed4853a6ce4b71834b18f0,
+        ff:Obs_f764b058449143899d64ff72d4985160 .
+
+ff:Event_Ef34a76e39b a ff:Event ;
+    ff:hasObservation ff:Obs_056778b562a84242bf0365cf3d6a13cf,
+        ff:Obs_7b583801b9e34e3f9d23fbe44479e71f .
+
+ff:Event_Efa3ab19d30 a ff:Event ;
+    ff:hasObservation ff:Obs_eb583e2dadf14759a30306d6f1d4ac99,
+        ff:Obs_fb4ebb4c712745fc9d20d446795863b6 .
+
+ff:Event_Efa619865ef a ff:Event ;
+    ff:hasObservation ff:Obs_4c287ab5ad85434b871ec1dfb9a95e02,
+        ff:Obs_e2af07ad6f82414ab4120e8b297394d8 .
+
+ff:ModelProcedure a owl:Class ;
+    rdfs:label "Model Procedure" ;
+    rdfs:subClassOf prov:Plan .
+
+ff:Embedding a owl:Class ;
+    rdfs:label "Embedding" ;
+    rdfs:comment "A vector representation stored out-of-graph but described here (model, dim, vector_id)." .
+
+ff:ClassificationResult a owl:Class ;
+    rdfs:label "Classification Result" ;
+    rdfs:subClassOf sosa:Result .
+
+ff:Modality a owl:Class ;
+    rdfs:label "Modality" ;
+    rdfs:comment "Data modality (Image, Audio, Tabular, Text)." .
+
+ff:Label a owl:Class ;
+    rdfs:label "Label" ;
+    rdfs:comment "Classification label such as FireDetected / NoFire / Uncertain." ;
+    rdfs:subClassOf skos:Concept .
+
+ff:Event_ev_720224c36aaa a ff:Event ;
+    ff:hasObservation ff:Obs_0fc239e54d084e2c8bc67e93e381bf8c,
+        ff:Obs_4eea6e3d2e84433fb10a0b9d4090d7ef,
+        ff:Obs_62ee60154d1f47d39ea161591c752d57,
+        ff:Obs_8593d6678c424c40a9cb0d8b62f6f7bf,
+        ff:Obs_8619c07b547f465eb92408b6649124ca,
+        ff:Obs_916dc04e0aaa4cb79a80366cd3416324,
+        ff:Obs_9dcc2e5cc703459886ba589629155f23,
+        ff:Obs_a121795f34044c0fb1e4aec8d328f621,
+        ff:Obs_a59ef970172e454a94c5df3005837d82,
+        ff:Obs_b10ba195a1ae4c98b4d48383b4a81e33,
+        ff:Obs_cb2bcfa783644de9afc41a8269ddb6a5,
+        ff:Obs_d78168d9b13e4ddab2046e48cdfd6685,
+        ff:Obs_da76a3fe9b8a425ea86f35afb0f18796,
+        ff:Obs_e62c5f37802b48af8d5b1a693b1966aa,
+        ff:Obs_fb43f70f3efb450eb7402e818a2a865c .
+
+ff:Modality_Audio a ff:Modality .
+
+ff:Label_NoFire a ff:Label .
+
+ff:Event a owl:Class ;
+    rdfs:label "Event" ;
+    rdfs:comment "A suspected or confirmed fire-related occurrence grouped in time/space." ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty sosa:isFeatureOfInterestOf ;
+            owl:someValuesFrom sosa:Observation ],
+        [ a owl:Restriction ;
+            owl:onProperty time:hasTime ;
+            owl:someValuesFrom time:TemporalEntity ],
+        [ a owl:Restriction ;
+            owl:onProperty geo:hasGeometry ;
+            owl:someValuesFrom geo:Geometry ] .
+
+ff:Label_FireDetected a ff:Label .
+
+ff:Modality_Tabular a ff:Modality .
+
+ff:ModelRun a owl:Class ;
+    rdfs:label "Model Run" ;
+    rdfs:comment "Execution of a model that produced a classification/score." ;
+    rdfs:subClassOf prov:Activity .
+
+ff:Observation a owl:Class ;
+    rdfs:label "Observation" ;
+    rdfs:comment "A single sensor/model observation tied to an Event." ;
+    rdfs:subClassOf sosa:Observation .
+
+[] a ff:ModelRun ;
+    ff:consumedObservation [ a ff:Observation ;
+            ff:hasModality [ a ff:Modality ] ;
+            ff:sourceURI <s3://bucket/frame.png> ;
+            sosa:hasFeatureOfInterest [ a ff:WildfireEvent ;
+                    ff:hasFireRisk [ a fire:FireRisk ] ;
+                    ff:occursAtSite [ a ffdr:IncidentSite ] ;
+                    geo:hasGeometry [ a geo:Geometry ;
+                            geo:asWKT "POLYGON((...))"^^geo:wktLiteral ] ;
+                    time:hasTime [ a time:Instant ] ] ] ;
+    ff:hasResult [ a ff:ClassificationResult ;
+            ff:hasLabel ff:FireDetected ;
+            ff:score 0.982 ] ;
+    ff:modelName "resnet50-fire" ;
+    ff:modelVersion "2.1.0" ;
+    ff:usedProcedure [ a ff:ModelProcedure ;
+            rdfs:label "ResNet50 fire classifier (tile=256, stride=128)" ] .
+

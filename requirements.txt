@@ -1,0 +1,6 @@
+rdflib==7.0.0
+pandas==2.2.2
+faiss-cpu==1.8.0
+sentence-transformers==3.0.1
+python-dateutil==2.9.0.post0
+shapely==2.0.4

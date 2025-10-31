@@ -1,0 +1,255 @@
+@prefix ff:     <http://example.org/ff#> .
+@prefix fire:   <http://cerrado.linkeddata.es/ecology/fire#> .
+@prefix foo:    <https://w3id.org/def/foo#> .
+@prefix ffdr:   <https://purl.org/ffdr-ontology#> .
+@prefix sosa:   <http://www.w3.org/ns/sosa/> .
+@prefix prov:   <http://www.w3.org/ns/prov#> .
+@prefix time:   <http://www.w3.org/2006/time#> .
+@prefix geo:    <http://www.opengis.net/ont/geosparql#> .
+@prefix skos:   <http://www.w3.org/2004/02/skos/core#> .
+@prefix owl:    <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+
+<http://example.org/ff>
+  a owl:Ontology ;
+  rdfs:label "FF Wildfire Ontology Overlay" ;
+  owl:imports
+      <http://cerrado.linkeddata.es/ecology/fire#> ,      # FIRE ontology
+      <https://w3id.org/def/foo#> ,                       # Forest Observatory Ontology (SOSA-based)
+      <https://purl.org/ffdr-ontology> ,                  # FFDR ontology
+      <http://www.w3.org/ns/sosa/> ,
+      <http://www.w3.org/ns/prov#> ,
+      <http://www.w3.org/2006/time#> ,
+      <http://www.opengis.net/ont/geosparql#> ;
+  rdfs:comment "Overlay that aligns FF classes with FIRE, FOO, and FFDR and adds ML-result pattern." .
+
+### ---- Core domain alignment -------------------------------------------------
+
+ff:Event a owl:Class ;
+  rdfs:label "Event" ;
+  rdfs:comment "A suspected or confirmed fire-related occurrence grouped in time/space." ;
+  rdfs:subClassOf
+      # make Events proper SOSA Features of Interest and time/space-bearing
+      [ a owl:Restriction ; owl:onProperty sosa:isFeatureOfInterestOf ; owl:someValuesFrom sosa:Observation ] ,
+      [ a owl:Restriction ; owl:onProperty time:hasTime ; owl:someValuesFrom time:TemporalEntity ] ,
+      [ a owl:Restriction ; owl:onProperty geo:hasGeometry ; owl:someValuesFrom geo:Geometry ] .
+
+# Specialize to wildfire and align to FIRE
+ff:WildfireEvent a owl:Class ;
+  rdfs:label "Wildfire Event" ;
+  owl:equivalentClass fire:Wildfire ;             # align directly to FIRE's Wildfire
+  rdfs:subClassOf ff:Event .
+
+# Keep your Observation class but strengthen alignment to SOSA
+ff:Observation a owl:Class ;
+  rdfs:subClassOf sosa:Observation ;
+  rdfs:label "Observation" ;
+  rdfs:comment "A single sensor/model observation tied to an Event." .
+
+# Observations observe the Event as FOI using SOSA; keep your property as a subProperty
+ff:aboutEvent a owl:ObjectProperty ;
+  rdfs:label "about event" ;
+  rdfs:domain ff:Observation ;
+  rdfs:range ff:Event ;
+  rdfs:subPropertyOf sosa:hasFeatureOfInterest ;
+  owl:inverseOf sosa:isFeatureOfInterestOf .
+
+# Optional convenience inverse from Event to Observations
+ff:hasObservation a owl:ObjectProperty ;
+  rdfs:label "has observation" ;
+  rdfs:domain ff:Event ;
+  rdfs:range ff:Observation ;
+  owl:inverseOf sosa:hasFeatureOfInterest .
+
+# Where did the event occur? Reuse FFDR's IncidentSite + FIRE location semantics
+ff:occursAtSite a owl:ObjectProperty ;
+  rdfs:label "occurs at site" ;
+  rdfs:domain ff:Event ;
+  rdfs:range ffdr:IncidentSite .
+
+# Reuse FIRE causal/risk/characteristic properties directly
+ff:hasCause a owl:ObjectProperty ;
+  rdfs:label "has cause" ;
+  rdfs:subPropertyOf fire:hasCause ;
+  rdfs:domain ff:Event ;
+  rdfs:range fire:Cause .
+
+ff:hasFireRisk a owl:ObjectProperty ;
+  rdfs:label "has fire risk" ;
+  rdfs:subPropertyOf fire:hasRisk ;
+  rdfs:domain ff:Event ;
+  rdfs:range fire:FireRisk .
+
+ff:hasCharacteristic a owl:ObjectProperty ;
+  rdfs:label "has characteristic" ;
+  rdfs:subPropertyOf fire:hasCharacteristic ;
+  rdfs:domain ff:Event ;
+  rdfs:range fire:FireCharacteristic .
+
+# Keep GeoSPARQL geometry (already good)
+ff:hasGeometry a owl:ObjectProperty ;
+  rdfs:label "has geometry" ;
+  rdfs:domain ff:Event ;
+  rdfs:range geo:Geometry ;
+  rdfs:subPropertyOf geo:hasGeometry .
+
+### ---- ML / analytics pattern (Results + provenance) ------------------------
+
+ff:ModelRun a owl:Class ;
+  rdfs:label "Model Run" ;
+  rdfs:comment "Execution of a model that produced a classification/score." ;
+  rdfs:subClassOf prov:Activity .
+
+# Treat the algorithm/config as a prov:Plan (optional)
+ff:ModelProcedure a owl:Class ;
+  rdfs:label "Model Procedure" ;
+  rdfs:subClassOf prov:Plan .
+
+# Observation classified by -> ModelRun (use PROV relations too)
+ff:classifiedBy a owl:ObjectProperty ;
+  rdfs:label "classified by" ;
+  rdfs:domain ff:Observation ;
+  rdfs:range ff:ModelRun ;
+  rdfs:subPropertyOf prov:wasAssociatedWith .
+
+# A proper SOSA result node (so we can carry label + score cleanly)
+ff:ClassificationResult a owl:Class ;
+  rdfs:label "Classification Result" ;
+  rdfs:subClassOf sosa:Result .
+
+sosa:hasResult a owl:ObjectProperty .
+ff:hasResult a owl:ObjectProperty ;
+  rdfs:label "has result" ;
+  rdfs:domain ff:ModelRun ;
+  rdfs:range ff:ClassificationResult ;
+  rdfs:subPropertyOf sosa:hasResult , prov:generated .
+
+# Labels as SKOS concepts (keep your class)
+ff:Label a owl:Class ;
+  rdfs:label "Label" ;
+  rdfs:comment "Classification label such as FireDetected / NoFire / Uncertain." ;
+  rdfs:subClassOf skos:Concept .
+
+ff:hasLabel a owl:ObjectProperty ;
+  rdfs:label "has label" ;
+  rdfs:domain ff:ClassificationResult ;
+  rdfs:range ff:Label .
+
+ff:score a owl:DatatypeProperty ;
+  rdfs:label "score" ;
+  rdfs:domain ff:ClassificationResult ;
+  rdfs:range xsd:decimal .
+
+# Tie ModelRun inputs/outputs with PROV
+ff:consumedObservation a owl:ObjectProperty ;
+  rdfs:label "consumed observation" ;
+  rdfs:domain ff:ModelRun ;
+  rdfs:range ff:Observation ;
+  rdfs:subPropertyOf prov:used .
+
+ff:usedProcedure a owl:ObjectProperty ;
+  rdfs:label "used procedure" ;
+  rdfs:domain ff:ModelRun ;
+  rdfs:range ff:ModelProcedure ;
+  rdfs:subPropertyOf prov:used .
+
+### ---- Modalities & embeddings (kept, typed, and tightened) -----------------
+
+ff:Modality a owl:Class ;
+  rdfs:label "Modality" ;
+  rdfs:comment "Data modality (Image, Audio, Tabular, Text)." .
+
+ff:hasModality a owl:ObjectProperty ;
+  rdfs:label "has modality" ;
+  rdfs:domain ff:Observation ;
+  rdfs:range ff:Modality .
+
+ff:Embedding a owl:Class ;
+  rdfs:label "Embedding" ;
+  rdfs:comment "A vector representation stored out-of-graph but described here (model, dim, vector_id)." .
+
+ff:hasEmbedding a owl:ObjectProperty ;
+  rdfs:label "has embedding" ;
+  rdfs:domain ff:Observation ;
+  rdfs:range ff:Embedding .
+
+ff:vectorId a owl:DatatypeProperty ;
+  rdfs:label "vector id in vector store" ;
+  rdfs:domain ff:Embedding ;
+  rdfs:range xsd:string .
+
+ff:vectorDim a owl:DatatypeProperty ;
+  rdfs:label "vector dimension" ;
+  rdfs:domain ff:Embedding ;
+  rdfs:range xsd:integer .
+
+### ---- Time hooks (explicit) ------------------------------------------------
+
+# Events and Observations can point to an interval/instant via OWL Time
+ff:hasTime a owl:ObjectProperty ;
+  rdfs:label "has time" ;
+  rdfs:subPropertyOf time:hasTime ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( ff:Event ff:Observation ff:ModelRun ) ] ;
+  rdfs:range time:TemporalEntity .
+
+### ---- Back-compat + deprecations ------------------------------------------
+
+# Keep these but steer to the new Result pattern
+ff:confidence a owl:DatatypeProperty ;
+  rdfs:label "confidence" ;
+  rdfs:domain ff:ModelRun ;
+  rdfs:range xsd:decimal ;
+  owl:deprecated "true"^^xsd:boolean ;
+  rdfs:comment "Deprecated: record scores on ff:ClassificationResult via ff:score." .
+
+ff:modelName a owl:DatatypeProperty ;
+  rdfs:label "model name" ;
+  rdfs:domain ff:ModelRun ;
+  rdfs:range xsd:string .
+
+ff:modelVersion a owl:DatatypeProperty ;
+  rdfs:label "model version" ;
+  rdfs:domain ff:ModelRun ;
+  rdfs:range xsd:string .
+
+ff:sourceURI a owl:DatatypeProperty ;
+  rdfs:label "source URI to raw data" ;
+  rdfs:domain ff:Observation ;
+  rdfs:range xsd:anyURI .
+
+### ---- Example individuals (illustrative) ----------------------------------
+
+# A detected wildfire tied to site, geometry, time and risk
+_:w1 a ff:WildfireEvent ;
+  ff:occursAtSite _:siteA ;
+  geo:hasGeometry _:poly123 ;
+  ff:hasFireRisk [ a fire:FireRisk ] ;
+  time:hasTime [ a time:Instant ] .
+
+_:siteA a ffdr:IncidentSite .
+_:poly123 a geo:Geometry ; geo:asWKT "POLYGON((...))"^^geo:wktLiteral .
+
+# An observation and model run producing a result
+_:obs1 a ff:Observation ;
+  sosa:hasFeatureOfInterest _:w1 ;
+  ff:hasModality [ a ff:Modality ] ;
+  ff:sourceURI <s3://bucket/frame.png> .
+
+_:run1 a ff:ModelRun ;
+  ff:consumedObservation _:obs1 ;
+  ff:usedProcedure _:cfgA ;
+  ff:hasResult _:r1 ;
+  ff:modelName "resnet50-fire" ;
+  ff:modelVersion "2.1.0" .
+
+_:cfgA a ff:ModelProcedure ; rdfs:label "ResNet50 fire classifier (tile=256, stride=128)" .
+
+_:r1 a ff:ClassificationResult ;
+  ff:hasLabel ff:FireDetected ;
+  ff:score 0.982 .
+
+# A simple label scheme (extend as needed)
+ff:FireDetected a ff:Label ; skos:prefLabel "FireDetected" .
+ff:NoFire       a ff:Label ; skos:prefLabel "NoFire" .
+ff:Uncertain    a ff:Label ; skos:prefLabel "Uncertain" .
